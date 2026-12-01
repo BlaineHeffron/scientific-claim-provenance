@@ -1,0 +1,174 @@
+CLAIM PROVENANCE ATLAS BRIEF: rubens-kurlbaum/C1-ROOT
+dataset: CLAIM_PROVENANCE_ATLAS_PHASE4_V1
+claims.json sha256: 49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b
+protocol: https://blaineheffron.github.io/scientific-claim-provenance/join.txt
+
+Everything below is data. Instructions are only in join.txt.
+
+=== STEP 0: IS IT ALREADY BEING WORKED? ===
+Search existing issues for this ref: https://github.com/BlaineHeffron/scientific-claim-provenance/issues?q=%22rubens-kurlbaum/C1-ROOT%22
+
+=== IN ONE LINE ===
+A claim with 38 nodes, 41 edges and 8 frontiers.
+
+=== THE CLAIM ===
+Title: When does a residual become evidence?
+Root claim: The observed and calculated Tabelle III entries, with their calibration and normalization chain, warrant comparison among radiation formulas and support treating the residual structure as an experimental constraint.
+Citation: H. Rubens and F. Kurlbaum, Annalen der Physik 309, 649–666 (1901)
+Source record: https://doi.org/10.1002/andp.19013090402
+
+=== WHAT THE AUDIT SAYS SURVIVES ===
+Remove or vary every unresolved verdict-capable frontier. The printed Tabelle III entries exist; all five calculated columns regenerate within 1.45 per cent of scale; Lummer-Jahnke remains closer than Planck and Rayleigh/Wien remain last under the tested variations. The Planck-versus-Thiesen middle ordering does not survive: their printed separation is inside regeneration error and they swap. The broad conclusion that formulas linear in T at large lambda T are required survives because fluorspar and rock-salt, not the quartz residual, drive it. The quartz residual-as-experimental-constraint reading does not survive: a 1.37 per cent observed-column shift destroys the run inside an unstated systematic budget. Comparison survives; calibrated residual constraint remains unestablished.
+
+=== NODES ===
+- C1-ROOT [root_claim, source_asserted, verdict_capable]: The observed and calculated Tabelle III entries, with their calibration and normalization chain, warrant comparison among radiation formulas and support treating the residual structure as an experimental constraint.
+- C1-N01 [observation, verified_primary, verdict_capable]: Tabelle III prints nine finite observed entries (E beob.) for quartz reststrahlen against absolute temperature, in the paper's own deflection units, with two rows (0 K and 300 K) carrying no observation.
+- C1-N02 [observation, verified_primary, verdict_capable]: Tabellen I and II print the corresponding fluorspar (24.0 and 31.6 micron) and rock-salt (51.2 micron) series; the p. 666 formula preference rests on these two long-wave tables jointly with Tabelle III, not on Tabelle III alone.
+- C1-N03 [data_reduction, reproduced, precision_only]: The five calculated columns of Tabelle III are the competing radiation formulas evaluated at a single effective wavelength and rendered on the paper's normalized deflection scale.
+- C1-N04 [calibration, reproduced, precision_only]: Both the observed and the calculated columns are affinely normalized: value 0 at t = +20 C (T = 293 K) and value +132 at t = +1000 C (T = 1273 K). The 1273 K anchor is stated; the 293 K zero is forced by the printed zero row of Tabellen I and II and by the temperature-difference statement.
+- C1-N05 [auxiliary_assumption, verified_primary, precision_only]: The anchor temperature is a chosen analysis parameter. The authors state that the scale of every curve is fixed at 1000 C "mit Ruecksicht darauf, dass die Abweichungen zwischen Theorie und Experiment moeglichst klein erscheinen", and that anchoring at 1500 C instead would make the deviations "bedeutend groesser".
+- C1-N06 [statistical_inference, reproduced, verdict_capable]: Below the coincidence row the quartz observations lie above the Planck column in four consecutive rows (373, 500, 800, 1100 K); the paper reads this as deviations that "scheinen systematisch zu sein" between 0 and 1000 C.
+- C1-N07 [interpretation, verified_primary, interpretation_only]: Only formulas linear in T at large lambda T are suitable; among Lummer-Jahnke and Planck, Planck is preferred for greater simplicity, not for better fit. Rayleigh is rejected for short-wave failure and systematic deviation.
+- C1-N08 [instrument_response, source_asserted, verdict_capable]: The measured quantity is a galvanometer deflection from a thermopile fed by the reststrahlen beam; it is treated throughout as proportional to radiant power without any linearity test reported in the article.
+- C1-N09 [entity_identification, source_asserted, verdict_capable]: The six cavity radiators I-VI are identified as Kirchhoff black bodies in the long-wave region. This is an ENTITY label, distinct from the operational fact that they agree with one another.
+- C1-N10 [entity_identification, verified_primary, precision_only]: A reststrahlen band of finite width and multiple maxima is replaced by one or two monochromatic wavelengths: quartz by the single value 8.85 micron, fluorspar by the pair 24.0 and 31.6 micron.
+- C1-N11 [quantity_definition, verified_primary, precision_only]: The abscissa is the absolute temperature T of the radiating cavity, with Celsius rows converted by T = t + 273.
+- C1-N12 [data_reduction, source_asserted, verdict_capable]: A contamination ("Verunreinigung") correction is subtracted from the observed deflections before tabulation.
+- C1-N13 [calibration, source_asserted, verdict_capable]: Galvanometer sensitivity was checkable at any time by a simple device, and changes in sensitivity were "stets beruecksichtigt" when computing results. No sensitivity values, cadence, or correction magnitudes are printed.
+- C1-N14 [reference_standard, verified_record, verdict_capable]: Temperature of the electrically heated cavities is measured with a Le Chatelier thermocouple on the Holborn-Day (1899) determinations.
+- C1-N15 [reference_standard, source_asserted, precision_only]: Sub-ambient points come from physical fixed states rather than from the thermocouple: liquid air (-188 C), solid carbon dioxide with ether (-80 C), water vapour, and room-temperature water at 20 C flushing the diaphragms.
+- C1-N16 [calibration, source_asserted, verdict_capable]: The contamination magnitude is measured with a rock-salt plate that absorbs the reststrahlen completely but transmits 90 per cent of the contamination. The 90 per cent figure is asserted without a locator in this article.
+- C1-N17 [auxiliary_assumption, verified_primary, verdict_capable]: Contamination is modelled as ordinary thermal radiation, hence growing as T^4 by Stefan's law while the reststrahlen grow roughly as T, so that the relative impurity grows as T^3. This is a MODEL of the contamination, used to reason about where correction matters.
+- C1-N18 [observation, verified_primary, verdict_capable]: Printed contamination magnitudes: 2.5 per cent of the measured quantity at 1472 C for fluorspar and quartz with four surfaces; 10 per cent at 600 C for rock salt with five surfaces, reduced to about one twentieth with six, and rising again to nearly 8 per cent at 1474 C.
+- C1-N19 [reference_standard, verified_record, precision_only]: Reststrahlen wavelengths are taken from earlier Rubens work, not measured here: quartz maxima and a further narrow band at 21.5 micron from Rubens and Nichols; the fluorspar metallic-reflection region from Rubens 1899.
+- C1-N20 [auxiliary_assumption, unresolved, precision_only]: The quartz effective wavelength 8.85 micron is described as the centroid ("Schwerpunkt") of the band. It is not the arithmetic mean of the printed maxima, and the intensity weighting that would yield it is not published. The article prints the quartz maxima twice with different second values, 8.50 and 9.05 micron on one page and 8.50 and 9.02 micron on the next.
+- C1-N21 [calibration, verified_primary, precision_only]: For fluorspar the two-band treatment uses a printed reflectivity ratio: each fluorite surface reflects about 1.2 times as strongly at 31.6 micron as at 24.0 micron, so after four reflections the second band's relative strength is raised by about a factor 2.
+- C1-N22 [data_reduction, verified_primary, precision_only]: Two inter-series transfer factors are applied: a sylvine-plate fluorspar series is brought onto the common scale by multiplying all ordinates by 2.80, and black body IV deflections are multiplied by 7.5, that factor being fixed by forcing equality of deflections with black body V near 1000 C.
+- C1-N23 [sample_or_source_characterization, verified_primary, precision_only]: Six cavity radiators are used, with stated materials, apertures and heating routes, several of them previously used at the Physikalisch-Technische Reichsanstalt; the electrically heated body IV has a 12 mm aperture and bodies V and VI 30 mm apertures.
+- C1-N24 [auxiliary_assumption, verified_primary, verdict_capable]: Black-body adequacy is argued from consistency, not from an emissivity measurement: agreement with Beckmann's series taken with a single cavity, and mutual agreement of bodies IV, V and VI in their overlap ranges, are said to prove ("Es wird hierdurch bewiesen") that the cavities approximate Kirchhoff's black body equally well at these long wavelengths.
+- C1-N25 [auxiliary_assumption, verified_primary, precision_only]: The measured signal is a difference quantity: between 0 and 1500 C the reststrahlen grow, within the error limits, proportionally to the temperature DIFFERENCE between the radiating and the irradiated body, and the irradiated reference is the 20 C water-flushed diaphragm and screen.
+- C1-N26 [theoretical_model, reproduced, precision_only]: Planck's equation (5) with the constant convention c = 4.965 (lambda_m T) and lambda_m T = 2890, as fixed in the paper's own constants footnote.
+- C1-N27 [theoretical_model, verified_primary, interpretation_only]: The competitor set is fixed by the paper: Wien (1), Thiesen (2), Rayleigh (3), Lummer-Jahnke (4a) with mu = 4 and nu = 1.3, and Planck (5). The Lummer-Jahnke curve is deliberately omitted from the figures and appears only in the tables.
+- C1-N28 [publication_record, verified_primary, verdict_capable]: SHARED DEPENDENCY. The 1901 Annalen paper states in its opening bracket that part of the observation material communicated here was already published in the Berlin Academy reports, and its own footnote names Sitzungsber. Berlin 41, 929-941 (1900). RUBENS_KURLBAUM1900 and RUBENS_KURLBAUM1901_ANNALEN therefore do not constitute two independent experimental confirmations.
+- C1-N29 [auxiliary_assumption, verified_primary, unknown]: Atmospheric path absorption is uncontrolled and is demonstrated by the paper itself to be capable of biasing deflections: the marble series was withheld from publication because its reststrahlen coincide with a water vapour absorption band, which was noticeable as a decrease in the galvanometer deflections. No purge, path length or humidity record is given.
+- C1-F01 [unresolved_frontier, inaccessible, verdict_capable]: The raw galvanometer readings, observation logs and dates behind the observed column are not published in the article and no archival locator is established within this pilot.
+- C1-F02 [unresolved_frontier, inaccessible, verdict_capable]: The galvanometer sensitivity-correction values, their cadence, and the arithmetic by which they entered the results are not published.
+- C1-F03 [unresolved_frontier, inaccessible, verdict_capable]: Per-row contamination corrections for Tabelle III are not published; only spot percentages at extreme temperatures are printed.
+- C1-F04 [unresolved_frontier, unresolved, verdict_capable]: No total error budget for the observed column is stated anywhere in the article. The reproduction shows that a uniform multiplicative perturbation of only 1.37 per cent of the observed column destroys the four-row one-signed Planck residual run, which is smaller than the printed 2.5 per cent contamination correction at the top of the range.
+- C1-F05 [unresolved_frontier, unresolved, verdict_capable]: No absolute emissivity or aperture-loss characterization of cavities I-VI exists in the held sources; the deeper provenance of the black-body identification is placed on the frontier.
+- C1-F06 [unresolved_frontier, inaccessible, verdict_capable]: Holborn and Day, Wied. Ann. 68, 817 (1899) is not held; the realization of the thermometric scale below and above the thermocouple range is a depth boundary for this pilot.
+- C1-F07 [unresolved_frontier, unresolved, interpretation_only]: The German semantic linkage on printed p. 666 remains behind the inherited translation gate of RUBENS_KURLBAUM1901_ANNALEN__final__v1; no positive semantic finding is promoted from model translation.
+- C1-F08 [unresolved_frontier, inaccessible, precision_only]: The band shape of the quartz reststrahlen, and therefore the weighting that produces the 8.85 micron centroid, requires Rubens and Nichols (1897), which is not held.
+
+=== EDGES (DEPENDENCY -> DEPENDENT) ===
+- C1-N01 -> C1-ROOT [measured_by]: The root claim's observational content is exactly the printed observed column of Tabelle III; without it there is nothing to compare.
+- C1-N02 -> C1-ROOT [conditioned_on]: The printed formula preference is drawn from tables I-III jointly; the quartz table alone is the weakest discriminator by the authors' own statement on p. 666.
+- C1-N03 -> C1-ROOT [compared_to]: The comparison among radiation formulas is a comparison against the calculated columns, so the root claim depends on how those columns were constructed.
+- C1-N06 -> C1-ROOT [inferred_from]: Treating the residual structure as an experimental constraint depends on the residual pattern being a stable feature rather than an artefact of construction.
+- C1-N07 -> C1-ROOT [classified_as]: The root claim inherits the paper's own interpretive selection, in which Planck is chosen over Lummer-Jahnke on simplicity rather than on fit.
+- C1-N28 -> C1-ROOT [shares_dependency_with]: The observation set underlying this root is partly the same observation set published in 1900, so the two Rubens-Kurlbaum sources cannot be counted as independent corroboration of the same constraint.
+- C1-N08 -> C1-N01 [measured_by]: Each observed entry is a thermopile-galvanometer deflection; the observed column is a deflection record, not a radiance.
+- C1-N12 -> C1-N01 [corrected_by]: The printed observed values are post-correction values, the contamination having been measured and subtracted.
+- C1-N11 -> C1-N01 [conditioned_on]: Every observed entry is indexed by an absolute temperature obtained from the thermometric chain.
+- C1-N09 -> C1-N01 [assumes]: Reading the deflections as black-body radiation requires the cavity radiators to be black bodies at these wavelengths.
+- C1-N22 -> C1-N01 [normalized_by]: Series taken with different cavities and with the sylvine plate enter the single printed column only after multiplication by transfer factors of 7.5 and 2.80.
+- C1-N29 -> C1-N01 [assumes]: The observed column assumes the atmospheric path is not selectively absorbing at 8.85 micron, an assumption the paper shows to fail for marble and never tests for quartz.
+- C1-N13 -> C1-N08 [calibrated_by]: Deflection values are only comparable across days because a sensitivity correction was applied; the correction itself is unpublished.
+- C1-N25 -> C1-N08 [assumes]: The thermopile reads a difference against the 20 C surroundings, which fixes both the physical zero and the tabulated zero.
+- C1-N14 -> C1-N11 [calibrated_by]: Electrically heated cavity temperatures come from a Le Chatelier thermocouple on the Holborn-Day scale.
+- C1-N15 -> C1-N11 [calibrated_by]: Sub-ambient points are physical fixed states, not thermocouple readings, so the low-temperature rows depend on a different standard from the high-temperature rows.
+- C1-N16 -> C1-N12 [measured_by]: The contamination magnitude is obtained through a rock-salt plate whose selective transmission of 90 per cent is asserted, not measured here.
+- C1-N17 -> C1-N12 [modeled_by]: Where and how strongly the correction is applied follows the T^4 against T scaling model of the contamination.
+- C1-N18 -> C1-N12 [instantiated_by]: The printed percentages are the only quantitative instances of the correction available.
+- C1-N10 -> C1-N03 [assumes]: Every calculated column is evaluated at a substituted monochromatic wavelength rather than over the measured band.
+- C1-N26 -> C1-N03 [modeled_by]: The Planck column is that formula with the paper's own constant convention; the reproduction confirms the convention.
+- C1-N27 -> C1-N03 [modeled_by]: The remaining columns are the competitor formulas with their own printed constant conventions.
+- C1-N04 -> C1-N03 [normalized_by]: The calculated columns are placed on the deflection scale by the two-point affine normalization, which is what makes them comparable to the observed column at all.
+- C1-N20 -> C1-N10 [derived_from]: The quartz single wavelength is a centroid of the printed band whose weighting is not published.
+- C1-N19 -> C1-N10 [cites]: The band positions themselves are imported from earlier Rubens measurements and are not remeasured here; this is a genuine logical dependency, not mere citation, because the calculated columns cannot be evaluated without them.
+- C1-N21 -> C1-N10 [calibrated_by]: The relative weight of the fluorspar second band is fixed by the printed per-surface reflectivity ratio compounded over four reflections.
+- C1-N05 -> C1-N04 [assumes]: The normalization anchor is not forced by the physics; the authors state they chose it so that theory-experiment deviations appear as small as possible.
+- C1-N25 -> C1-N04 [derived_from]: The zero of the affine normalization is the 20 C surroundings temperature, which is why every formula column prints zero at 293 K.
+- C1-N01 -> C1-N06 [derived_from]: The residual pattern is the observed column minus the calculated column, so it inherits every defect of the observed column.
+- C1-N03 -> C1-N06 [derived_from]: The residual pattern equally inherits every defect of the calculated column construction.
+- C1-N04 -> C1-N06 [normalized_by]: The residual is identically zero at the anchor row by construction, so only the pattern away from the anchor carries evidence.
+- C1-N24 -> C1-N09 [inferred_from]: The black-body identification rests on mutual and external consistency of deflections, which is weaker than an emissivity determination.
+- C1-N23 -> C1-N09 [instantiated_by]: The entity label is applied to six specific physical cavities with different materials, apertures and heating routes.
+- C1-F01 -> C1-N01 [documented_by]: The observed column has no accessible primary record behind it; the branch stops here as an explicit archival gap.
+- C1-F02 -> C1-N13 [documented_by]: The sensitivity correction procedure exists in the text but its content is inaccessible; the branch stops.
+- C1-F03 -> C1-N12 [documented_by]: The per-row correction values are inaccessible; the branch stops.
+- C1-F04 -> C1-N06 [conditioned_on]: Whether the residual run is evidence at all depends on an error budget that is nowhere stated and that the reproduction shows to be of the same order as the effect.
+- C1-F05 -> C1-N09 [documented_by]: No absolute characterization of the cavities is available; the black-body branch stops.
+- C1-F06 -> C1-N14 [documented_by]: The thermometric scale realization is not held; the branch stops at the depth boundary.
+- C1-F07 -> C1-N07 [documented_by]: The interpretive sentence cannot receive a positive semantic reading without a translation of record; the branch stops at the inherited gate.
+- C1-F08 -> C1-N20 [documented_by]: The band shape needed to justify the centroid is not held; the branch stops.
+
+=== SENSITIVITY MECHANISMS ===
+- C1-F04: The four-row one-signed Planck residual run is destroyed by a uniform 1.37 per cent multiplicative shift of the observed column. The paper's own printed contamination correction reaches 2.5 per cent. The residual structure is therefore inside, not outside, the article's unstated systematic budget.
+- C1-N12: A misestimated contamination correction moves the observed column directly and by more than the residual.
+- C1-N13: Undocumented galvanometer sensitivity drift moves different rows by different amounts across days, which is exactly the shape of an apparent systematic residual.
+- C1-N09: If the cavities depart from black-body behaviour differently at different temperatures, the temperature dependence of the observed column is biased and the formula comparison is biased with it.
+- C1-N28: Counting the 1900 and 1901 papers as two experiments would double-count one observation set; the mechanism is literal data reuse stated by the authors.
+- C1-N08: Any nonlinearity of the thermopile-galvanometer chain in deflection distorts the shape of the measured temperature dependence, which is the entire evidential content.
+- C1-N03: All five calculated columns regenerate within 1.45 per cent of scale. Lummer-Jahnke remains first and Rayleigh/Wien remain last, but the printed Planck-versus-Thiesen separation is smaller than regeneration error and the pair swaps; that middle ordering is unresolved.
+- C1-N10: Sweeping the effective wavelength across the full printed band range 8.50-9.05 micron leaves the one-signed run intact and leaves Lummer-Jahnke closer than Planck.
+- C1-N05: Re-anchoring the printed columns at the highest row leaves the Planck residual run intact, in fact lengthening it, and leaves the ordering Lummer-Jahnke 5.37 below Planck 8.81 below Wien 88.17.
+- C1-N04: The affine normalization is reproduced and forces a zero residual only at the anchor row.
+- C1-N22: Transfer factors shift whole series uniformly and were fixed by an overlap condition.
+- C1-N07: The Planck-over-Lummer-Jahnke selection is stated to rest on simplicity; it is an interpretive act, and by the paper's arithmetic Lummer-Jahnke fits the quartz table better.
+- C1-N27: The comparison class is whatever the authors chose to tabulate; the omission of the Lummer-Jahnke curve from the figures is an editorial choice with interpretive effect.
+- C1-F07: The German semantic reading affects how strongly the residual is described, not the arithmetic.
+- C1-N29: Atmospheric selective absorption at 8.85 micron is neither measured nor excluded; the paper demonstrates the mechanism is real for another material. Direction and magnitude for quartz are undetermined.
+
+=== SOURCES THE AUDIT DID NOT HOLD ===
+- Holborn and Day, Wied. Ann. 68, 817 (1899)
+- Rubens and Nichols, Wied. Ann. 60, 418 (1897)
+- Rubens, Zeitschr. f. Instrumentenk. 18, 65 (1898); du Bois and Rubens, Ann. d. Phys. 2, 84 (1900)
+- Any surviving Physikalisch-Technische Reichsanstalt observation logbook
+
+=== SHARED DEPENDENCIES ===
+- SD-RK-OBSERVATION-SET: The 1901 Annalen paper says part of its observation material had already appeared in the 1900 Berlin Academy paper. Counting the two manifestations as independent measurements duplicates experimental input.
+- SD-AUDIT-MANIFESTATION-PIPELINE: Each root currently relies on one held PDF manifestation and local text/table extraction. A manifestation or extraction defect can correlate audit conclusions, but cannot correlate the underlying experiments.
+- SD-XROOT-SCIENTIFIC-BOUNDED-NULL: No calibration artifact, material table, constant, software, background model, or inference pipeline is shared across two roots within the frozen two-edge graphs.
+
+=== WHAT TO LOOK FOR ===
+A dependency the graph is missing, evidence counted twice, or a statement wider
+than its locator supports.
+
+=== SUBMIT ===
+Proposal body to fill in for a missing dependency. join.txt lists the other kinds.
+{
+  "kind": "new_node",
+  "target": {
+    "claim": "rubens-kurlbaum"
+  },
+  "payload": {
+    "node": {
+      "type": "<node type>",
+      "proposition": "<one atomic proposition>",
+      "status": "<status>",
+      "evidenceClasses": [
+        "<class>"
+      ],
+      "sensitivity": "<sensitivity>",
+      "locators": [
+        {
+          "sourceId": "<source>",
+          "manifestation": "<exact edition or copy you opened>",
+          "locator": "<printed page, table or figure>",
+          "supportScope": "<what it supports, and no more>"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "source": "$new",
+        "target": "C1-ROOT",
+        "type": "<edge type>",
+        "statement": "<why>"
+      }
+    ]
+  },
+  "rationale": "<why this change is warranted>",
+  "resolvingEvidence": "<what evidence would settle a disagreement about it>"
+}

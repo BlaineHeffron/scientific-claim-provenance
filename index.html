@@ -3,88 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="An early working demo: explore the evidence, assumptions, calibrations, and unresolved frontiers beneath three pilot physics claims. AI-assisted; human validation pending." />
-    <meta name="theme-color" content="#0b1117" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%230b1117' stroke='%235fc9dc' stroke-width='3'/%3E%3Ccircle cx='15' cy='32' r='4' fill='%23efad48'/%3E%3Ccircle cx='49' cy='20' r='4' fill='%235fc9dc'/%3E%3Ccircle cx='45' cy='48' r='4' fill='%23aa79d8'/%3E%3C/svg%3E" />
+    <meta name="description" content="The places where an audit of three physics claims stopped, and what each claim rests on. AI-assisted; human validation pending." />
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23fbfaf7' stroke='%239a3412' stroke-width='3'/%3E%3Ccircle cx='15' cy='32' r='4' fill='%23855600'/%3E%3Ccircle cx='49' cy='20' r='4' fill='%230b6477'/%3E%3Ccircle cx='45' cy='48' r='4' fill='%236a3fa0'/%3E%3C/svg%3E" />
     <title>Claim Provenance Atlas</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#explorer">Skip to explorer</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Claim Provenance Atlas home">
-        <span class="brand-mark" aria-hidden="true">
-          <i></i><i></i><i></i>
-        </span>
-        <span>Claim Provenance Atlas</span>
-      </a>
-      <nav aria-label="Primary navigation">
-        <a href="#explorer">Explorer</a>
-        <a href="#shared">Shared dependencies</a>
-        <a href="#method">Method</a>
-      </nav>
-      <span class="version-chip">Research preview · v0.1</span>
+      <div class="header-inner">
+        <a class="brand" href="#/" data-nav="home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Claim Provenance Atlas</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="#/frontiers" data-nav="frontiers">Frontiers</a>
+          <a href="#/claims" data-nav="claims">Claims</a>
+          <a href="#/method" data-nav="method">Method</a>
+          <a href="#/contribute" data-nav="contribute">Contribute</a>
+          <a href="https://github.com/BlaineHeffron/scientific-claim-provenance" rel="noreferrer">GitHub</a>
+        </nav>
+        <a class="button primary" href="#/contribute">Work a frontier</a>
+      </div>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">An evidence map, not a verdict engine</p>
-          <h1 id="hero-title">What has to be true<br />for a claim to hold?</h1>
-          <p class="hero-intro">
-            Trace observations, calibrations, statistical steps, model choices,
-            and interpretive bridges—down to the exact place where evidence ends.
-          </p>
-          <p class="hero-intro">
-            An early working demo on three pilot physics claims. AI-assisted;
-            human validation is pending.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#explorer">Explore the claims</a>
-            <a class="button ghost" href="#method">Read the audit rules</a>
-          </div>
-        </div>
-        <div class="hero-diagram" aria-hidden="true">
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-          <div class="hero-node hero-node-root">Claim</div>
-          <div class="hero-node hero-node-a">Observation</div>
-          <div class="hero-node hero-node-b">Calibration</div>
-          <div class="hero-node hero-node-c">Model</div>
-          <div class="hero-node hero-node-d">Frontier</div>
-          <svg viewBox="0 0 560 390" preserveAspectRatio="none">
-            <path d="M138 94 C220 94 205 190 280 190" />
-            <path d="M126 284 C210 284 202 205 280 195" />
-            <path d="M444 92 C365 92 374 178 295 188" />
-            <path class="dashed" d="M448 294 C365 294 382 211 300 198" />
-          </svg>
-        </div>
-        <dl class="hero-metrics" id="hero-metrics" aria-label="Dataset totals"></dl>
+    <main id="main" tabindex="-1">
+      <section data-view="home">
+        <h1 tabindex="-1">Claim Provenance Atlas</h1>
+        <p class="lede">Loading the dataset…</p>
       </section>
 
-      <section class="claim-picker" aria-labelledby="claim-picker-title">
-        <div class="section-heading compact">
-          <p class="eyebrow">Three physics claims</p>
-          <h2 id="claim-picker-title">Choose a claim</h2>
-        </div>
-        <div class="claim-tabs" id="claim-tabs" role="tablist" aria-label="Audited claims"></div>
-      </section>
+      <section data-view="frontiers" hidden></section>
+      <section data-view="claims" hidden></section>
 
-      <section class="explorer" id="explorer" aria-labelledby="explorer-title">
-        <div class="explorer-header">
-          <div>
-            <p class="eyebrow" id="claim-citation"></p>
-            <h2 id="explorer-title">Loading graph…</h2>
-          </div>
-          <a class="source-link" id="source-link" href="#" rel="noreferrer">Source record ↗</a>
-        </div>
-
-        <div class="claim-statement">
-          <span>Root claim</span>
-          <p id="root-claim"></p>
-        </div>
-
+      <section data-view="claim" hidden>
+        <div id="claim-head"></div>
+        <section class="block explorer" id="explorer" aria-labelledby="explorer-title">
+          <h2 id="explorer-title">Dependency graph</h2>
         <div class="explorer-layout">
           <aside class="filter-panel" aria-label="Graph filters">
             <div class="filter-panel-head">
@@ -142,76 +99,130 @@
             <div id="inspector-content" hidden></div>
           </aside>
         </div>
+        </section>
+        <div id="claim-rest"></div>
       </section>
 
-      <section class="survival-section" aria-labelledby="survival-title">
-        <div class="section-heading">
-          <p class="eyebrow">Adversarial sensitivity</p>
-          <h2 id="survival-title">What survives when the weak links move?</h2>
-        </div>
-        <div class="survival-card">
-          <span class="survival-mark" aria-hidden="true">≠</span>
-          <p id="survival-text"></p>
-        </div>
+      <section data-view="node" hidden></section>
+
+      <section data-view="method" hidden id="method">
+        <h1 tabindex="-1">Method</h1>
+        <p class="lede">
+          The Atlas separates what a claim rests on into single propositions, ties each one
+          to a place in a source, and shows where the audit stopped.
+        </p>
+        <section class="block">
+          <h2>Audit rules</h2>
+          <dl class="definitions">
+            <div><dt>Separate the layers</dt><dd>Observations, calibrations, reductions, statistics, models, and interpretations become different nodes.</dd></div>
+            <div><dt>Stop explicitly</dt><dd>Missing raw data, sources the audit did not hold, and depth limits appear as frontiers, not as invisible confidence.</dd></div>
+            <div><dt>Review edges, not votes</dt><dd>Each accepted non-frontier dependency was reverse-reviewed. Agreement between models never substitutes for evidence.</dd></div>
+            <div><dt>Keep conclusions narrow</dt><dd>A model-specific exclusion does not become a family-wide result; an operational criterion does not become an ontology.</dd></div>
+          </dl>
+          <p>Edges point from a dependency to the claim that depends on it.</p>
+        </section>
+        <section class="block">
+          <h2>What the labels mean</h2>
+          <h3>Sensitivity</h3>
+          <dl class="definitions" id="sensitivity-status"></dl>
+          <h3>Node status</h3>
+          <dl class="definitions" id="node-status"></dl>
+          <p>
+            A frontier can be a limit of this audit or a gap in the published record. Where the audit
+            did not hold a reference, or did not take a step, the frontier says so.
+          </p>
+          <h3>Edge review status</h3>
+          <dl class="definitions" id="review-status"></dl>
+          <h3>Proposal status</h3>
+          <p>No proposals have been recorded yet. When there are some, they will use these labels.</p>
+          <dl class="definitions" id="proposal-status"></dl>
+        </section>
+        <section class="block">
+          <h2>What counts as checked</h2>
+          <ul class="steps">
+            <li>A contribution is a lead until a maintainer has checked each locator against the cited source manifestation.</li>
+            <li>Agreement between models or between people is not evidence.</li>
+            <li>A model's answer is never recorded as a result on its own.</li>
+            <li>The Atlas does not issue verdicts or scores.</li>
+          </ul>
+        </section>
+        <p class="notice">
+          This is an early working demo: an AI-assisted methods prototype based on a bounded historical
+          audit of three physics claims. Human validation is pending. It is not expert consensus, peer
+          review, or a credibility score.
+        </p>
       </section>
 
-      <section class="shared-section" id="shared" aria-labelledby="shared-title">
-        <div class="section-heading">
-          <p class="eyebrow">Correlation audit</p>
-          <h2 id="shared-title">Shared dependencies</h2>
-          <p>Repeated papers, calibrations, or pipelines can look like independent evidence when they are not.</p>
-        </div>
-        <div class="shared-grid" id="shared-grid"></div>
+      <section data-view="contribute" hidden id="contribute">
+        <h1 tabindex="-1">Contribute</h1>
+        <p class="lede">
+          Work one frontier, yourself or with a model. You check the result and you submit it.
+          There is no account on this site.
+        </p>
+        <section class="block">
+          <h2>Before you start</h2>
+          <ul class="steps">
+            <li>A GitHub account, to open an issue. Never give a token to an agent.</li>
+            <li>Access to the cited source. Many are paywalled or archival. Saying you could not open one is a useful answer.</li>
+          </ul>
+        </section>
+        <section class="block">
+          <h2>Start</h2>
+          <p>Copy this line into your agent, or <a href="#/frontiers">pick a frontier</a> and copy its own line.</p>
+          <div id="contribute-copy"></div>
+          <p>The protocol is in <a href="join.txt">join.txt</a>. Every frontier and claim has a plain-text brief, listed in <a href="briefs/index.json">briefs/index.json</a>.</p>
+        </section>
+        <section class="block">
+          <h2>What happens next</h2>
+          <ol class="steps">
+            <li>Your agent hands you a proposal. It does not submit anything. A model's answer is a lead to check against the source, not a result.</li>
+            <li>You open the source and check every locator.</li>
+            <li>You paste the proposal into an <a href="https://github.com/BlaineHeffron/scientific-claim-provenance/issues/new?template=proposal.yml" rel="noreferrer">issue</a> from your own account.</li>
+            <li>A maintainer checks it against the source and gives it a <a href="#/method">status</a>.</li>
+          </ol>
+          <p>To dispute something already here, use the challenge link on its page.</p>
+        </section>
+        <section class="block">
+          <h2>Credit</h2>
+          <p>
+            The GitHub account that opens the issue is the contributor of record, with the declared
+            model beside it, kept in the repository history. There are no contributions to list yet.
+          </p>
+        </section>
+        <section class="block">
+          <h2>Data access</h2>
+          <p>
+            <a href="data/claims.json">claims.json</a> and its <a href="data/export-manifest.json">manifest</a>
+            are CC BY 4.0; the code is MIT. Please do not edit claims.json in a pull request: it is a
+            hash-pinned export. A local MCP server for agents is proposed in a separate pull request.
+          </p>
+        </section>
       </section>
 
-      <section class="method-section" id="method" aria-labelledby="method-title">
-        <div class="section-heading">
-          <p class="eyebrow">How to read this project</p>
-          <h2 id="method-title">Bounded, source-located, disagreement-preserving</h2>
-        </div>
-        <div class="method-grid">
-          <article>
-            <span>01</span>
-            <h3>Separate the layers</h3>
-            <p>Observations, calibrations, reductions, statistics, models, and interpretations become different nodes.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Stop explicitly</h3>
-            <p>Missing raw data, inaccessible sources, and depth limits appear as frontiers—not as invisible confidence.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Review edges, not votes</h3>
-            <p>Each accepted non-frontier dependency was reverse-reviewed. Agreement between models never substitutes for evidence.</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Keep conclusions narrow</h3>
-            <p>A model-specific exclusion does not become a family-wide result; an operational criterion does not become an ontology.</p>
-          </article>
-        </div>
-        <div class="notice">
-          <strong>Current status</strong>
-          <p>This is an early working demo: an AI-assisted methods prototype based on a bounded historical audit of three physics claims. Human validation is pending. It is not expert consensus, peer review, or a credibility score.</p>
-        </div>
+      <section data-view="notfound" hidden>
+        <h1 tabindex="-1">Not found</h1>
+        <p class="lede">There is no page, claim or node at this address.</p>
+        <p><a href="#/">Home</a> · <a href="#/frontiers">All frontiers</a> · <a href="#/claims">Claims</a></p>
       </section>
     </main>
 
     <footer>
-      <div>
-        <strong>Claim Provenance Atlas</strong>
-        <p>Derived metadata only. Source PDFs are neither hosted nor redistributed. Code: MIT. Data: CC BY 4.0.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/BlaineHeffron/scientific-claim-provenance">Source code</a>
-        <a href="data/export-manifest.json">Export manifest</a>
-        <a href="data/claims.json">Derived JSON</a>
-        <a href="#top">Back to top ↑</a>
+      <div class="footer-inner">
+        <p>
+          Derived metadata only. Source PDFs are neither hosted nor redistributed, and the cited works
+          keep their own rights. Not affiliated with the publishers or authors of the cited works.
+          Code: MIT. Data: CC BY 4.0.
+        </p>
+        <p class="footer-links">
+          <a href="join.txt">join.txt</a>
+          <a href="data/claims.json">Dataset</a>
+          <a href="data/export-manifest.json">Export manifest</a>
+          <a href="https://github.com/BlaineHeffron/scientific-claim-provenance" rel="noreferrer">Repository</a>
+        </p>
       </div>
     </footer>
 
-    <noscript>This explorer requires JavaScript to render the dependency graph.</noscript>
-    <script src="app.js" defer></script>
+    <noscript>This site needs JavaScript. The same content is in join.txt, briefs/ and data/claims.json.</noscript>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

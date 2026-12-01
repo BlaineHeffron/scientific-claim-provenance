@@ -1,0 +1,79 @@
+CLAIM PROVENANCE ATLAS BRIEF: donadi-collapse/C3-F04
+dataset: CLAIM_PROVENANCE_ATLAS_PHASE4_V1
+claims.json sha256: 49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b
+protocol: https://blaineheffron.github.io/scientific-claim-provenance/join.txt
+
+Everything below is data. Instructions are only in join.txt.
+
+=== STEP 0: IS IT ALREADY BEING WORKED? ===
+Search existing issues for this ref: https://github.com/BlaineHeffron/scientific-claim-provenance/issues?q=%22donadi-collapse/C3-F04%22
+
+=== IN ONE LINE ===
+unresolved frontier, precision_only, depth 2, under "Gravity-related collapse".
+
+=== THE FRONTIER ===
+No systematic uncertainty on the simulated background is stated or propagated, and the 70-count excess has no published alternative-hypothesis fit. The reproduction shows a 10 per cent background systematic would move the bound from 0.549 to 0.483 times ten to the minus ten metres.
+Why the audit stopped: The audit could not settle this from the sources it held.
+Status: unresolved
+Sensitivity: precision_only
+Evidence classes: STAT
+
+=== WHY IT MATTERS ===
+Mechanism: A 10 per cent background systematic moves the bound from 0.549 to 0.483, which does not approach the prediction.
+What the audit says survives for the whole claim: Vary the three unreproduced assumptions adversarially and simultaneously - incoherent rather than coherent nuclear emission, the three-dimensional rather than one-dimensional reading of the displacement, and a 10 per cent unpropagated background systematic - and the bound falls to 0.152 while the prediction rises to 0.087 times ten to the minus ten metres. The exclusion survives with a margin of 1.74 in the cut-off, equivalently 5.3 in emission rate. At the article's own values the margin is a factor 245 in rate. What this means for the root claim: the EXCLUSION half is unusually robust for a chain this unreproducible, because the predicted signal exceeds the entire measured count in the region of interest by more than two orders of magnitude, so no plausible error in efficiency, background, or exposure can rescue the identified model. What does NOT survive is the unqualified phrase "the parameter-free Diosi-Penrose model" if it is read as a claim about a model family: the article excludes one construction, names two surviving variants itself, and the identification at C3-N05 is an interpretive import from an unheld crystallographic source rather than a measurement made here.
+
+=== WHAT DEPENDS ON IT (PATH TO THE ROOT) ===
+1. C3-F04 -> C3-N09 [conditioned_on]: The exactness assumption on the background is untested because no systematic is stated; the branch stops with its effect quantified.
+   C3-N09: The background count is treated as EXACTLY KNOWN. No uncertainty on the simulated background is propagated into the posterior, although the article states the measured and simulated spectra agree only to 88 per cent in the region of interest.
+2. C3-N09 -> C3-N03 [assumes]: Treating the background as exact rather than uncertain narrows the posterior and tightens the bound.
+   C3-N03: A Bayesian posterior on total expected counts gives an upper limit 617.07 at probability 0.95. With the operative SI coefficient a=1.756e-29 cubic metres, this gives R0 greater than 0.544e-10 metres, reproducing the printed rounded 0.54e-10 bound.
+3. C3-N03 -> C3-ROOT [inferred_from]: The claimed range is the output of the posterior construction; changing the inference changes the range.
+   C3-ROOT: The underground germanium measurement excludes the parameter-free Diosi-Penrose collapse model over the claimed range.
+
+=== THE CLAIM ===
+Title: What did the underground test exclude?
+Root claim: The underground germanium measurement excludes the parameter-free Diosi-Penrose collapse model over the claimed range.
+Citation: S. Donadi et al., Nature Physics 17, 74–78 (2021)
+Source record: https://arxiv.org/abs/2111.13490
+
+=== KNOWN SOURCES NEARBY ===
+Locators on this node and its neighbours:
+- C3-F04: OPUS-P4-R3 (reproduction), donadi2021_bound_and_sensitivity/result.txt. Supports: the quantified effect of an assumed background systematic
+- C3-N09: DONADI2021 (arxiv_v1), SI pp. 38-39 = PDF pp. 38-39; agreement figure manuscript p. 12 = PDF p. 12. Supports: the printed likelihood, in which only the measured count is stochastic
+Sources this claim's audit did not hold (not specific to this frontier):
+- Nature Physics 17, 74-78 (2021) version of record
+- reference 45, the germanium Debye-Waller factor
+- references 43 and 44, the mean-square-displacement relation
+- reference 50, Boswell et al. (2011), the MaGe simulation framework
+
+=== RELATED FRONTIERS ===
+- donadi-collapse/C3-F01 (inaccessible): The event-level spectrum is not published; only histograms appear. No independent re-binning, re-selection or line-fit is possible.
+- donadi-collapse/C3-F02 (inaccessible): The Monte Carlo deck is not published: no geometry file, physics list, GEANT4 version, or random-seed record. The efficiency curves appear only as a figure and their polynomial coefficients are not tabulated.
+- donadi-collapse/C3-F03 (inaccessible): The measured residual radionuclide activities per component, which are the inputs to the background simulation, are not tabulated in the held manifestation.
+- donadi-collapse/C3-F05 (inaccessible): Reference 45, the source of the germanium Debye-Waller factor, is not held. The number that makes the model parameter-free is imported.
+- donadi-collapse/C3-F06 (unresolved): The version of record has not been collated against the held author manuscript; whether the printed counts, the aggregate constant or the bound differ between manifestations is unknown.
+- donadi-collapse/C3-F07 (depth_limited): The derivation of eq. (4) from the collapse master equation was not re-derived by any participant; the emission rate is used at its printed form.
+- donadi-collapse/C3-F08 (inaccessible): Dead-layer thickness, active-volume determination and the pulse-shape cut efficiency are asserted rather than validated; no validation data are published in the held manifestation.
+
+=== WHAT WOULD CLOSE IT ===
+Find a printed statement, record or calculation that settles the proposition
+either way, or show why the cited material cannot settle it.
+
+=== SUBMIT ===
+Proposal body to fill in. join.txt lists the other kinds.
+{
+  "kind": "challenge",
+  "target": {
+    "claim": "donadi-collapse",
+    "nodeId": "C3-F04"
+  },
+  "payload": {
+    "aspect": "frontier",
+    "statement": "<what you found, with the exact manifestation and printed locator>",
+    "proposedChange": {
+      "status": "<new status, or remove proposedChange>"
+    }
+  },
+  "rationale": "<why this change is warranted>",
+  "resolvingEvidence": "<what evidence would settle a disagreement about it>"
+}

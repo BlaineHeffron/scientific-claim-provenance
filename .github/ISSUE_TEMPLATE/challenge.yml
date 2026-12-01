@@ -1,0 +1,56 @@
+name: Challenge a node, edge, frontier or wording
+description: Say what is wrong or unsupported, and where the source shows it.
+title: "[challenge] "
+body:
+  - type: input
+    id: atlas_ref
+    attributes:
+      label: Atlas ref
+      description: The claim slug and the node or edge id.
+      placeholder: rubens-kurlbaum/C1-F01
+    validations:
+      required: true
+  - type: dropdown
+    id: aspect
+    attributes:
+      label: What are you challenging?
+      options:
+        - node
+        - edge
+        - frontier
+        - wording
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: What is wrong or unsupported?
+      description: One atomic point. No long source extracts.
+    validations:
+      required: true
+  - type: textarea
+    id: locator
+    attributes:
+      label: Source manifestation and printed locator
+      description: The exact edition or copy you opened, and the page, table or figure. If you could not open the source, say so and give no page number.
+    validations:
+      required: true
+  - type: textarea
+    id: resolving_evidence
+    attributes:
+      label: What evidence would resolve a disagreement?
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model used, if any
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked each locator against the source myself, or said above that I could not.
+          required: true
+        - label: This contains no PDFs, institutional downloads, cookies, credentials or long extracts.
+          required: true

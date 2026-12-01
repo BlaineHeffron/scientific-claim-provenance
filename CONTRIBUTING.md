@@ -5,13 +5,16 @@ whose human validation is still pending. Corrections and challenges are the most
 useful contribution right now.
 
 The public site is read-only, but the method is designed for distributed audit.
-Until the contribution protocol and disagreement registry are implemented,
-please open an
-[issue](https://github.com/BlaineHeffron/scientific-claim-provenance/issues)
-containing:
+There are two issue forms: one to challenge a node, edge, frontier or wording, and
+one to submit a proposal. The links on each node's page fill in the ref. If you use
+a model, follow [join.txt](join.txt): the model prepares a proposal, and you check
+every locator against the source and submit it from your own account. A model's
+answer is a lead, not a result.
+
+An issue should contain:
 
 - one atomic proposition or dependency edge. For an existing node, give its ID
-  (for example `C1-N05`; the explorer shows the ID on every node). For an
+  (for example `rubens-kurlbaum/C1-N05`; every node page shows it). For an
   existing edge, give the IDs of the two nodes it connects;
 - the exact source manifestation and printed locator;
 - the evidence class and proposed sensitivity (verdict-capable, precision only,

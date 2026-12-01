@@ -1,0 +1,75 @@
+CLAIM PROVENANCE ATLAS BRIEF: rubens-kurlbaum/C1-F01
+dataset: CLAIM_PROVENANCE_ATLAS_PHASE4_V1
+claims.json sha256: 49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b
+protocol: https://blaineheffron.github.io/scientific-claim-provenance/join.txt
+
+Everything below is data. Instructions are only in join.txt.
+
+=== STEP 0: IS IT ALREADY BEING WORKED? ===
+Search existing issues for this ref: https://github.com/BlaineHeffron/scientific-claim-provenance/issues?q=%22rubens-kurlbaum/C1-F01%22
+
+=== IN ONE LINE ===
+inaccessible frontier, verdict_capable, depth 2, under "Thermal radiation".
+
+=== THE FRONTIER ===
+The raw galvanometer readings, observation logs and dates behind the observed column are not published in the article and no archival locator is established within this pilot.
+Why the audit stopped: The audit could not obtain this material.
+Status: inaccessible
+Sensitivity: verdict_capable
+Evidence classes: OBS
+
+=== WHY IT MATTERS ===
+What the audit says survives for the whole claim: Remove or vary every unresolved verdict-capable frontier. The printed Tabelle III entries exist; all five calculated columns regenerate within 1.45 per cent of scale; Lummer-Jahnke remains closer than Planck and Rayleigh/Wien remain last under the tested variations. The Planck-versus-Thiesen middle ordering does not survive: their printed separation is inside regeneration error and they swap. The broad conclusion that formulas linear in T at large lambda T are required survives because fluorspar and rock-salt, not the quartz residual, drive it. The quartz residual-as-experimental-constraint reading does not survive: a 1.37 per cent observed-column shift destroys the run inside an unstated systematic budget. Comparison survives; calibrated residual constraint remains unestablished.
+
+=== WHAT DEPENDS ON IT (PATH TO THE ROOT) ===
+1. C1-F01 -> C1-N01 [documented_by]: The observed column has no accessible primary record behind it; the branch stops here as an explicit archival gap.
+   C1-N01: Tabelle III prints nine finite observed entries (E beob.) for quartz reststrahlen against absolute temperature, in the paper's own deflection units, with two rows (0 K and 300 K) carrying no observation.
+2. C1-N01 -> C1-ROOT [measured_by]: The root claim's observational content is exactly the printed observed column of Tabelle III; without it there is nothing to compare.
+   C1-ROOT: The observed and calculated Tabelle III entries, with their calibration and normalization chain, warrant comparison among radiation formulas and support treating the residual structure as an experimental constraint.
+
+=== THE CLAIM ===
+Title: When does a residual become evidence?
+Root claim: The observed and calculated Tabelle III entries, with their calibration and normalization chain, warrant comparison among radiation formulas and support treating the residual structure as an experimental constraint.
+Citation: H. Rubens and F. Kurlbaum, Annalen der Physik 309, 649–666 (1901)
+Source record: https://doi.org/10.1002/andp.19013090402
+
+=== KNOWN SOURCES NEARBY ===
+Locators on this node and its neighbours:
+- C1-N01: RUBENS_KURLBAUM1901_ANNALEN (annalen_wiley), printed p. 665, Tabelle III = PDF p. 17. Supports: existence and values of the printed observed column
+Sources this claim's audit did not hold (not specific to this frontier):
+- Holborn and Day, Wied. Ann. 68, 817 (1899)
+- Rubens and Nichols, Wied. Ann. 60, 418 (1897)
+- Rubens, Zeitschr. f. Instrumentenk. 18, 65 (1898); du Bois and Rubens, Ann. d. Phys. 2, 84 (1900)
+- Any surviving Physikalisch-Technische Reichsanstalt observation logbook
+
+=== RELATED FRONTIERS ===
+- rubens-kurlbaum/C1-F02 (inaccessible): The galvanometer sensitivity-correction values, their cadence, and the arithmetic by which they entered the results are not published.
+- rubens-kurlbaum/C1-F03 (inaccessible): Per-row contamination corrections for Tabelle III are not published; only spot percentages at extreme temperatures are printed.
+- rubens-kurlbaum/C1-F04 (unresolved): No total error budget for the observed column is stated anywhere in the article. The reproduction shows that a uniform multiplicative perturbation of only 1.37 per cent of the observed column destroys the four-row one-signed Planck residual run, which is smaller than the printed 2.5 per cent contamination correction at the top of the range.
+- rubens-kurlbaum/C1-F05 (unresolved): No absolute emissivity or aperture-loss characterization of cavities I-VI exists in the held sources; the deeper provenance of the black-body identification is placed on the frontier.
+- rubens-kurlbaum/C1-F06 (inaccessible): Holborn and Day, Wied. Ann. 68, 817 (1899) is not held; the realization of the thermometric scale below and above the thermocouple range is a depth boundary for this pilot.
+- rubens-kurlbaum/C1-F07 (unresolved): The German semantic linkage on printed p. 666 remains behind the inherited translation gate of RUBENS_KURLBAUM1901_ANNALEN__final__v1; no positive semantic finding is promoted from model translation.
+- rubens-kurlbaum/C1-F08 (inaccessible): The band shape of the quartz reststrahlen, and therefore the weighting that produces the 8.85 micron centroid, requires Rubens and Nichols (1897), which is not held.
+
+=== WHAT WOULD CLOSE IT ===
+Locate the missing material in a source you can open and cite it exactly, or
+show from a citable record that it was not preserved or not published.
+
+=== SUBMIT ===
+Proposal body to fill in. join.txt lists the other kinds.
+{
+  "kind": "challenge",
+  "target": {
+    "claim": "rubens-kurlbaum",
+    "nodeId": "C1-F01"
+  },
+  "payload": {
+    "aspect": "frontier",
+    "statement": "<what you found, with the exact manifestation and printed locator>",
+    "proposedChange": {
+      "status": "<new status, or remove proposedChange>"
+    }
+  },
+  "rationale": "<why this change is warranted>",
+  "resolvingEvidence": "<what evidence would settle a disagreement about it>"
+}

@@ -1,0 +1,74 @@
+CLAIM PROVENANCE ATLAS BRIEF: grangier-anticorrelation/C2-F07
+dataset: CLAIM_PROVENANCE_ATLAS_PHASE4_V1
+claims.json sha256: 49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b
+protocol: https://blaineheffron.github.io/scientific-claim-provenance/join.txt
+
+Everything below is data. Instructions are only in join.txt.
+
+=== STEP 0: IS IT ALREADY BEING WORKED? ===
+Search existing issues for this ref: https://github.com/BlaineHeffron/scientific-claim-provenance/issues?q=%22grangier-anticorrelation/C2-F07%22
+
+=== IN ONE LINE ===
+unresolved frontier, verdict_capable, depth 2, under "Photon anticorrelation".
+
+=== THE FRONTIER ===
+The photodiode control is reported only qualitatively; no counts, no resulting alpha, and no matched value of N w are printed for it, so its calibrating force cannot be quantified.
+Why the audit stopped: The audit could not settle this from the sources it held.
+Status: unresolved
+Sensitivity: verdict_capable
+Evidence classes: CAL
+
+=== WHY IT MATTERS ===
+What the audit says survives for the whole claim: Remove or vary every unresolved verdict-capable frontier and what survives is strong and narrow. The printed rates are internally consistent to the point that alpha and the classical bound are both rebuildable from them; the detection efficiencies cancel identically, so the result carries no efficiency loophole; and the dark-count biases are signed in the conservative direction. A hostile reading that assumes an undisclosed accidental subtraction, an unheld and possibly weaker semiclassical derivation, and an uncharacterized cascade still leaves an observed coincidence count of 9 against a classical expectation of 51 built from the paper's own singles rates. What does NOT survive adversarial variation is the ENTITY half of the root claim. The step from "no classical field model of the stated class reproduces this" to "the prepared light is a single-photon source" rests entirely on the unmeasured same-atom attribution at C2-N11, and the article's own conclusion claims only "some properties of a single-photon state" while specifying what an ideal source would have required. The nonclassicality half of the root claim survives; the single-photon-entity half does not, and the article does not assert it in the strong form.
+
+=== WHAT DEPENDS ON IT (PATH TO THE ROOT) ===
+1. C2-F07 -> C2-N07 [documented_by]: The control experiment is unquantified in the article; the branch stops.
+   C2-N07: CONTROL EXPERIMENT. A pulsed photodiode, whose light is classically describable, was run at trigger rate and at p_r and p_t adjusted to the same values as the actual experiment, and was verified in detail to obey inequality (7).
+2. C2-N07 -> C2-ROOT [calibrated_by]: A known-classical source verified to obey the same inequality under matched probabilities is what makes the criterion a calibrated discriminator rather than an untested formula.
+   C2-ROOT: The reported triggered anticorrelation warrants describing the prepared light as a single-photon or nonclassical source.
+
+=== THE CLAIM ===
+Title: From anticorrelation to ‘single photon’
+Root claim: The reported triggered anticorrelation warrants describing the prepared light as a single-photon or nonclassical source.
+Citation: P. Grangier, G. Roger, and A. Aspect, Europhysics Letters 1, 173–179 (1986)
+Source record: https://doi.org/10.1209/0295-5075/1/4/004
+
+=== KNOWN SOURCES NEARBY ===
+Locators on this node and its neighbours:
+- C2-N07: GRANGIER1986 (iop_epl), printed p. 177, footnote 2 = PDF p. 6. Supports: the printed control description; no numbers are printed for it
+Sources this claim's audit did not hold (not specific to this frontier):
+- Aspect, Grangier and Roger, Phys. Rev. Lett. 47, 460 (1981)
+- Fry, Phys. Rev. A 8, 1219 (1973)
+- Loudon, Rep. Prog. Phys. 43, 913 (1980)
+
+=== RELATED FRONTIERS ===
+- grangier-anticorrelation/C2-F01 (inaccessible): No raw counts, per-run records, or count time series are published; the article prints only the operating-point summary.
+- grangier-anticorrelation/C2-F02 (unresolved): The coincidence window and any accidental-subtraction procedure are not specified. The gate width is printed, but whether a coincidence resolving time separate from the gate is applied, and whether accidentals are subtracted before computing alpha, is not stated.
+- grangier-anticorrelation/C2-F03 (unresolved): The error model behind the printed sigma of 0.06 and the printed "more than 13 standard deviations" is not stated; whether it is counting statistics alone or includes systematics cannot be determined from the article.
+- grangier-anticorrelation/C2-F04 (inaccessible): Reference [10], Aspect, Grangier and Roger, Phys. Rev. Lett. 47, 460 (1981), is not held. The cascade source characterization on which the single-photon language depends is delegated to it.
+- grangier-anticorrelation/C2-F05 (inaccessible): Reference [11], Fry, Phys. Rev. A 8, 1219 (1973), is not held; the angular correlation factor inside f(w) cannot be checked.
+- grangier-anticorrelation/C2-F06 (inaccessible): Reference [1], Loudon, Rep. Prog. Phys. 43, 913 (1980), is not held; the semiclassical photodetection model is used at its printed conclusion rather than at its own derivation.
+- grangier-anticorrelation/C2-F08 (depth_limited): Figures 2, 4 and 5 were not digitized by any participant, by pilot policy; only printed axis numerals were read. The alpha-versus-N w curve and the visibility-versus-N w curve therefore contribute no data-level evidence.
+
+=== WHAT WOULD CLOSE IT ===
+Find a printed statement, record or calculation that settles the proposition
+either way, or show why the cited material cannot settle it.
+
+=== SUBMIT ===
+Proposal body to fill in. join.txt lists the other kinds.
+{
+  "kind": "challenge",
+  "target": {
+    "claim": "grangier-anticorrelation",
+    "nodeId": "C2-F07"
+  },
+  "payload": {
+    "aspect": "frontier",
+    "statement": "<what you found, with the exact manifestation and printed locator>",
+    "proposedChange": {
+      "status": "<new status, or remove proposedChange>"
+    }
+  },
+  "rationale": "<why this change is warranted>",
+  "resolvingEvidence": "<what evidence would settle a disagreement about it>"
+}

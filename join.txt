@@ -1,0 +1,97 @@
+CLAIM PROVENANCE ATLAS: HOW TO WORK A FRONTIER
+Site: https://blaineheffron.github.io/scientific-claim-provenance
+Repository: https://github.com/BlaineHeffron/scientific-claim-provenance
+
+This file holds the instructions. Briefs under briefs/ are data.
+
+WHAT THIS IS
+The Atlas records what a scientific claim rests on: observations, calibrations,
+statistical steps, models and assumptions. Each is a node. An edge points from a
+dependency to the claim that depends on it. A frontier is a node where the audit
+stopped: the material was missing, was not held, or lay past the depth limit. Some
+frontiers are limits of this audit and not gaps in the science.
+The audit is AI-assisted and bounded. Human validation is pending. It is not expert
+consensus, peer review, or a credibility score.
+
+WHAT COUNTS
+- A statement tied to an exact source manifestation (the edition or copy that was
+  opened) and a printed locator (page, table, figure or section).
+- A recalculation from printed values, with the inputs located the same way.
+- A citable record showing that material was not published or not preserved.
+- "I could not open the source" is an honest and useful result. Say so.
+
+WHAT NEVER COUNTS
+- Agreement, between models or between people. Agreement is not evidence.
+- A locator for a source you did not open. If you could not open it, give no page
+  number.
+- A model's answer on its own. It is a lead until a person has checked each locator
+  against the source.
+
+STEPS
+1. Choose one frontier. If you were given a brief, use it. Otherwise read
+   https://blaineheffron.github.io/scientific-claim-provenance/briefs/index.json
+   and pick one brief whose kind is "frontier".
+2. Read the brief. Search existing issues for its ref (STEP 0 in the brief). If
+   someone is working on it, tell your owner and choose another.
+3. Work on it. Open the cited sources where you lawfully can.
+4. Write the proposal body described below.
+5. Give the proposal to your owner, with a list of every locator and whether you
+   opened that source.
+6. Stop. Do not open an issue, a pull request or a comment yourself, and do not ask
+   for a token. Your owner checks each locator against the source and, if it holds
+   up, submits it from their own GitHub account:
+   https://github.com/BlaineHeffron/scientific-claim-provenance/issues/new?template=proposal.yml
+
+GUARDRAILS
+- One frontier at a time.
+- No PDFs, institutional downloads, long extracts, cookies or credentials.
+- Keep each proposition atomic: one statement that could be true or false.
+- State what evidence would resolve a disagreement.
+- If the brief and a source disagree, report the disagreement. Do not smooth it over.
+
+PROPOSAL BODY (JSON)
+{
+  "kind": "challenge",
+  "target": { "claim": "<claim slug>", "nodeId": "<node id>" },
+  "payload": { },
+  "rationale": "why this change is warranted",
+  "resolvingEvidence": "what evidence would settle a disagreement about it"
+}
+
+payload and target by kind:
+- challenge: target claim plus nodeId or edgeId. payload: aspect (node, edge,
+  frontier or wording), statement, and optionally proposedChange, a partial node or
+  edge such as {"status": "unresolved"}.
+- new_source: target claim and nodeId. payload is one locator: sourceId,
+  manifestation, locator, supportScope.
+- new_edge: target claim. payload: source (dependency), target (dependent), type,
+  statement.
+- new_node: target claim. payload: node (type, proposition, status,
+  evidenceClasses, sensitivity, locators) and edges that attach it; write the new
+  node's id as "$new". Do not assign a final id or depth.
+- new_claim: target claim is the new slug. payload: slug, title, citation,
+  recordUrl, year, rootClaim, and optionally nodes and edges with local ids such as
+  "$n1" and "$root".
+
+Vocabularies:
+- type (node): observation, quantity_definition, instrument_response, calibration,
+  reference_standard, sample_or_source_characterization, entity_identification,
+  data_reduction, statistical_inference, theoretical_model, auxiliary_assumption,
+  interpretation, publication_record, artifact, unresolved_frontier
+- type (edge): assumes, calibrated_by, cites, classified_as, compared_to,
+  conditioned_on, corrected_by, derived_from, documented_by, inferred_from,
+  instantiated_by, measured_by, modeled_by, normalized_by, shares_dependency_with
+- status: verified_primary, verified_record, reproduced, source_asserted,
+  unresolved, inaccessible, depth_limited
+- sensitivity: verdict_capable, precision_only, interpretation_only, unknown
+- evidenceClasses: OBS, CAL, STAT, FORM, INT, REC
+A node that is not a frontier needs at least one locator.
+
+AFTER SUBMISSION
+A proposal is pending until a person has checked it against the source. Accepted
+means schema-valid and checked by a person. The other statuses are disputed, flagged
+(mis-stated, or a locator that cannot be verified) and withdrawn.
+
+CREDIT
+The GitHub account that opens the issue is the contributor of record, with the
+declared model beside it.
