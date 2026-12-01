@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim Provenance Atlas proposal, version 1",
+  "description": "A reviewable change request. The proposal body is kind, target, payload, rationale, resolvingEvidence; the other fields are filled by the server or the maintainer. Final ids and depths are assigned at review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposalVersion",
+    "id",
+    "kind",
+    "status",
+    "createdAt",
+    "author",
+    "base",
+    "target",
+    "payload",
+    "rationale",
+    "resolvingEvidence"
+  ],
+  "properties": {
+    "proposalVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-(new-claim|new-node|new-edge|new-source|challenge)-[0-9a-f]{8}$"
+    },
+    "kind": {
+      "enum": [
+        "new_claim",
+        "new_node",
+        "new_edge",
+        "new_source",
+        "challenge"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "disputed",
+        "flagged",
+        "withdrawn"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](-?[A-Za-z0-9]){0,38}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datasetId",
+        "claimsJsonSha256"
+      ],
+      "properties": {
+        "datasetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "claimsJsonSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]+-(ROOT|[NF][0-9]+)$"
+        },
+        "edgeId": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]+-E[0-9]+$"
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "pattern": "\\S"
+    },
+    "resolvingEvidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "new_claim"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/newClaim"
+          },
+          "target": {
+            "properties": {
+              "nodeId": false,
+              "edgeId": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "new_node"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/newNode"
+          },
+          "target": {
+            "properties": {
+              "nodeId": false,
+              "edgeId": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "new_edge"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/newEdge"
+          },
+          "target": {
+            "properties": {
+              "nodeId": false,
+              "edgeId": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "new_source"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/locator"
+          },
+          "target": {
+            "required": [
+              "nodeId"
+            ],
+            "properties": {
+              "edgeId": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "challenge"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/challenge"
+          },
+          "target": {
+            "oneOf": [
+              {
+                "required": [
+                  "nodeId"
+                ]
+              },
+              {
+                "required": [
+                  "edgeId"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nodeType": {
+      "enum": [
+        "root_claim",
+        "observation",
+        "quantity_definition",
+        "instrument_response",
+        "calibration",
+        "reference_standard",
+        "sample_or_source_characterization",
+        "entity_identification",
+        "data_reduction",
+        "statistical_inference",
+        "theoretical_model",
+        "auxiliary_assumption",
+        "interpretation",
+        "publication_record",
+        "artifact",
+        "unresolved_frontier"
+      ]
+    },
+    "edgeType": {
+      "enum": [
+        "assumes",
+        "calibrated_by",
+        "cites",
+        "classified_as",
+        "compared_to",
+        "conditioned_on",
+        "corrected_by",
+        "derived_from",
+        "documented_by",
+        "inferred_from",
+        "instantiated_by",
+        "measured_by",
+        "modeled_by",
+        "normalized_by",
+        "shares_dependency_with"
+      ]
+    },
+    "nodeStatus": {
+      "enum": [
+        "verified_primary",
+        "verified_record",
+        "reproduced",
+        "source_asserted",
+        "unresolved",
+        "inaccessible",
+        "depth_limited"
+      ]
+    },
+    "sensitivity": {
+      "enum": [
+        "verdict_capable",
+        "precision_only",
+        "interpretation_only",
+        "unknown"
+      ]
+    },
+    "evidenceClass": {
+      "enum": [
+        "OBS",
+        "CAL",
+        "STAT",
+        "FORM",
+        "INT",
+        "REC"
+      ]
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "manifestation",
+        "locator",
+        "supportScope"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "manifestation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "\\S"
+        },
+        "supportScope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "proposition",
+        "status",
+        "evidenceClasses",
+        "sensitivity",
+        "locators"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/nodeType"
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "pattern": "\\S"
+        },
+        "status": {
+          "$ref": "#/$defs/nodeStatus"
+        },
+        "evidenceClasses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceClass"
+          }
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/sensitivity"
+        },
+        "locators": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target",
+        "type",
+        "statement"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "type": {
+          "$ref": "#/$defs/edgeType"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "newNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "edges"
+      ],
+      "properties": {
+        "node": {
+          "$ref": "#/$defs/node"
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        }
+      }
+    },
+    "newEdge": {
+      "$ref": "#/$defs/edge"
+    },
+    "newClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "title",
+        "citation",
+        "recordUrl",
+        "year",
+        "rootClaim"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "\\S"
+        },
+        "recordUrl": {
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 500
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1500,
+          "maximum": 2100
+        },
+        "rootClaim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "pattern": "\\S"
+        },
+        "nodes": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "proposition",
+              "status",
+              "evidenceClasses",
+              "sensitivity",
+              "locators"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^\\$[a-z0-9][a-z0-9-]{0,39}$",
+                "not": {
+                  "enum": [
+                    "$root",
+                    "$new"
+                  ]
+                }
+              },
+              "type": {
+                "$ref": "#/$defs/nodeType"
+              },
+              "proposition": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200,
+                "pattern": "\\S"
+              },
+              "status": {
+                "$ref": "#/$defs/nodeStatus"
+              },
+              "evidenceClasses": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/evidenceClass"
+                }
+              },
+              "sensitivity": {
+                "$ref": "#/$defs/sensitivity"
+              },
+              "locators": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "$ref": "#/$defs/locator"
+                }
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "maxItems": 120,
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aspect",
+        "statement"
+      ],
+      "properties": {
+        "aspect": {
+          "enum": [
+            "node",
+            "edge",
+            "frontier",
+            "wording"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "pattern": "\\S"
+        },
+        "proposedChange": {
+          "$ref": "#/$defs/change"
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "pattern": "\\S"
+        },
+        "status": {
+          "$ref": "#/$defs/nodeStatus"
+        },
+        "evidenceClasses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceClass"
+          }
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/sensitivity"
+        },
+        "locators": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "pattern": "\\S"
+        }
+      },
+      "minProperties": 1
+    }
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim Provenance Atlas dataset",
+  "description": "Normative shape of data/claims.json, schemaVersion 1. Edges point from a dependency (source) to the claim that depends on it (target).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "referenceGraphSha256",
+    "edgeDirection",
+    "methodNotice",
+    "counts",
+    "claims",
+    "sharedDependencies"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "datasetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceGraphSha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "edgeDirection": {
+      "const": "dependency → dependent claim"
+    },
+    "methodNotice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claims",
+        "nodes",
+        "edges",
+        "frontiers",
+        "reverseReviewedEdges"
+      ],
+      "properties": {
+        "claims": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frontiers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reverseReviewedEdges": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "sharedDependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shared"
+      }
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nodeType": {
+      "enum": [
+        "root_claim",
+        "observation",
+        "quantity_definition",
+        "instrument_response",
+        "calibration",
+        "reference_standard",
+        "sample_or_source_characterization",
+        "entity_identification",
+        "data_reduction",
+        "statistical_inference",
+        "theoretical_model",
+        "auxiliary_assumption",
+        "interpretation",
+        "publication_record",
+        "artifact",
+        "unresolved_frontier"
+      ]
+    },
+    "edgeType": {
+      "enum": [
+        "assumes",
+        "calibrated_by",
+        "cites",
+        "classified_as",
+        "compared_to",
+        "conditioned_on",
+        "corrected_by",
+        "derived_from",
+        "documented_by",
+        "inferred_from",
+        "instantiated_by",
+        "measured_by",
+        "modeled_by",
+        "normalized_by",
+        "shares_dependency_with"
+      ]
+    },
+    "nodeStatus": {
+      "enum": [
+        "verified_primary",
+        "verified_record",
+        "reproduced",
+        "source_asserted",
+        "unresolved",
+        "inaccessible",
+        "depth_limited"
+      ]
+    },
+    "sensitivity": {
+      "enum": [
+        "verdict_capable",
+        "precision_only",
+        "interpretation_only",
+        "unknown"
+      ]
+    },
+    "evidenceClass": {
+      "enum": [
+        "OBS",
+        "CAL",
+        "STAT",
+        "FORM",
+        "INT",
+        "REC"
+      ]
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "manifestation",
+        "locator",
+        "supportScope"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifestation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supportScope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "proposition",
+        "status",
+        "evidenceClasses",
+        "depth",
+        "sensitivity",
+        "locators"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]+-(ROOT|[NF][0-9]+)$"
+        },
+        "type": {
+          "$ref": "#/$defs/nodeType"
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/nodeStatus"
+        },
+        "evidenceClasses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceClass"
+          }
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/sensitivity"
+        },
+        "locators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "target",
+        "type",
+        "statement",
+        "reviewStatus"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]+-E[0-9]+$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/edgeType"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewStatus": {
+          "enum": [
+            "passed",
+            "narrowed"
+          ]
+        }
+      }
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "mech": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node_id",
+          "mechanism"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mechanism": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rootId",
+        "slug",
+        "title",
+        "shortTitle",
+        "citation",
+        "recordUrl",
+        "year",
+        "accent",
+        "rootClaim",
+        "counts",
+        "nodes",
+        "edges",
+        "frontierSummary",
+        "sensitivitySummary",
+        "survival"
+      ],
+      "properties": {
+        "rootId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rootClaim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "edges",
+            "frontiers",
+            "verdictCapableFrontiers"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "edges": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "frontiers": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "verdictCapableFrontiers": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "frontierSummary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "verdict_capable_frontiers",
+            "precision_only_frontiers",
+            "interpretation_only_frontiers",
+            "acquisition_gaps"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "verdict_capable_frontiers": {
+              "$ref": "#/$defs/ids"
+            },
+            "precision_only_frontiers": {
+              "$ref": "#/$defs/ids"
+            },
+            "interpretation_only_frontiers": {
+              "$ref": "#/$defs/ids"
+            },
+            "unknown_frontiers": {
+              "$ref": "#/$defs/ids"
+            },
+            "acquisition_gaps": {
+              "$ref": "#/$defs/ids"
+            }
+          }
+        },
+        "sensitivitySummary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict_capable",
+            "precision_only",
+            "interpretation_only",
+            "unknown"
+          ],
+          "properties": {
+            "verdict_capable": {
+              "$ref": "#/$defs/mech"
+            },
+            "precision_only": {
+              "$ref": "#/$defs/mech"
+            },
+            "interpretation_only": {
+              "$ref": "#/$defs/mech"
+            },
+            "unknown": {
+              "$ref": "#/$defs/mech"
+            }
+          }
+        },
+        "survival": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "shared": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_dependency_id",
+        "dependent_root_ids",
+        "correlation_mechanism",
+        "correlation_scope",
+        "double_counting_risk",
+        "evidence_status"
+      ],
+      "properties": {
+        "canonical_dependency_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependent_root_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "correlation_mechanism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "double_counting_risk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_refs": {
+          "$ref": "#/$defs/ids"
+        },
+        "exposure_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
