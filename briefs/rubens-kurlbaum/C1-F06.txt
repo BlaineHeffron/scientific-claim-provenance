@@ -56,8 +56,8 @@ Sources this claim's audit did not hold (not specific to this frontier):
 - rubens-kurlbaum/C1-F08 (inaccessible): The band shape of the quartz reststrahlen, and therefore the weighting that produces the 8.85 micron centroid, requires Rubens and Nichols (1897), which is not held.
 
 === WHAT WOULD CLOSE IT ===
-Locate the missing material in a source you can open and cite it exactly, or
-show from a citable record that it was not preserved or not published.
+Open the reference the frontier names and report, with a printed locator, what it
+says about the point delegated to it. If it could not be opened, say so.
 
 === SUBMIT ===
 Proposal body to fill in. join.txt lists the other kinds.

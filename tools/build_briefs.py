@@ -22,6 +22,10 @@ REPO_URL = "https://github.com/BlaineHeffron/scientific-claim-provenance"
 FRONTIER = "unresolved_frontier"
 
 CLOSES = {
+    "not_held": (
+        "Open the reference the frontier names and report, with a printed locator, what it\n"
+        "says about the point delegated to it. If it could not be opened, say so."
+    ),
     "inaccessible": (
         "Locate the missing material in a source you can open and cite it exactly, or\n"
         "show from a citable record that it was not preserved or not published."
@@ -37,11 +41,16 @@ CLOSES = {
 }
 
 
+def not_held(node):
+    """The export has no field for this, so it is read from the proposition."""
+    return node["status"] == "inaccessible" and "is not held" in node["proposition"]
+
+
 def why_stopped(node):
     """Keep limits of this audit apart from gaps in the published record."""
     if node["status"] == "depth_limited":
         return "A step this audit did not take. This is a limit of the audit, not a gap in the science."
-    if node["status"] == "inaccessible" and "is not held" in node["proposition"]:
+    if not_held(node):
         return "The audit did not hold this reference. This is a limit of the audit, not a gap in the science."
     if node["status"] == "inaccessible":
         return "The audit could not obtain this material."
@@ -180,7 +189,7 @@ def frontier_brief(data, claim, node, sha):
             ],
         ),
         section("RELATED FRONTIERS", [f"- {slug}/{n['id']} ({n['status']}): {n['proposition']}" for n in related]),
-        section("WHAT WOULD CLOSE IT", [CLOSES[node["status"]]]),
+        section("WHAT WOULD CLOSE IT", [CLOSES["not_held" if not_held(node) else node["status"]]]),
         section(
             "SUBMIT",
             [

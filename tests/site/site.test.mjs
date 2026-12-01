@@ -100,10 +100,15 @@ test("limits of the audit are told apart from other frontiers", () => {
   const ids = (short) => rows.filter((r) => data.whyStopped(r.node)?.short === short).map((r) => r.node.id);
   assert.deepEqual(ids("Reference not held"), ["C1-F06", "C1-F08", "C2-F04", "C2-F05", "C2-F06", "C3-F05"]);
   assert.deepEqual(ids("Step not taken"), ["C2-F08", "C3-F07"]);
+  // The brief generator has its own copy of this rule; the committed briefs must agree.
+  const carry = { "Reference not held": [], "Step not taken": [] };
   for (const { node, ref } of rows.filter((r) => r.node.type === data.FRONTIER)) {
     const brief = readFileSync(new URL(`../../${data.briefFor(briefs, ref).path}`, import.meta.url), "utf8");
-    assert.ok(brief.includes(data.whyStopped(node).text), ref);
+    assert.ok(brief.includes(`Why the audit stopped: ${data.whyStopped(node).text}`), ref);
+    if (brief.includes("The audit did not hold this reference.")) carry["Reference not held"].push(node.id);
+    if (brief.includes("A step this audit did not take.")) carry["Step not taken"].push(node.id);
   }
+  for (const [short, found] of Object.entries(carry)) assert.deepEqual(found, ids(short));
 });
 
 test("briefs cover the frontiers and the roots, and links carry the ref", () => {

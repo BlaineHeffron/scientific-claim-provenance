@@ -51,8 +51,8 @@ Sources this claim's audit did not hold (not specific to this frontier):
 - grangier-anticorrelation/C2-F08 (depth_limited): Figures 2, 4 and 5 were not digitized by any participant, by pilot policy; only printed axis numerals were read. The alpha-versus-N w curve and the visibility-versus-N w curve therefore contribute no data-level evidence.
 
 === WHAT WOULD CLOSE IT ===
-Locate the missing material in a source you can open and cite it exactly, or
-show from a citable record that it was not preserved or not published.
+Open the reference the frontier names and report, with a printed locator, what it
+says about the point delegated to it. If it could not be opened, say so.
 
 === SUBMIT ===
 Proposal body to fill in. join.txt lists the other kinds.

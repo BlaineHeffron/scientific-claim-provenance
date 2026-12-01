@@ -54,8 +54,8 @@ Sources this claim's audit did not hold (not specific to this frontier):
 - donadi-collapse/C3-F08 (inaccessible): Dead-layer thickness, active-volume determination and the pulse-shape cut efficiency are asserted rather than validated; no validation data are published in the held manifestation.
 
 === WHAT WOULD CLOSE IT ===
-Locate the missing material in a source you can open and cite it exactly, or
-show from a citable record that it was not preserved or not published.
+Open the reference the frontier names and report, with a printed locator, what it
+says about the point delegated to it. If it could not be opened, say so.
 
 === SUBMIT ===
 Proposal body to fill in. join.txt lists the other kinds.

@@ -56,8 +56,8 @@ Sources this claim's audit did not hold (not specific to this frontier):
 - rubens-kurlbaum/C1-F07 (unresolved): The German semantic linkage on printed p. 666 remains behind the inherited translation gate of RUBENS_KURLBAUM1901_ANNALEN__final__v1; no positive semantic finding is promoted from model translation.
 
 === WHAT WOULD CLOSE IT ===
-Locate the missing material in a source you can open and cite it exactly, or
-show from a citable record that it was not preserved or not published.
+Open the reference the frontier names and report, with a printed locator, what it
+says about the point delegated to it. If it could not be opened, say so.
 
 === SUBMIT ===
 Proposal body to fill in. join.txt lists the other kinds.

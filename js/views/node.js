@@ -24,6 +24,7 @@ export function renderNode(view, { index, briefs, route }) {
   const isFrontier = node.type === FRONTIER;
   const brief = isFrontier ? briefFor(briefs, ref) : null;
   const stopped = whyStopped(node);
+  const title = shorten(node.proposition, 120);
 
   const path = pathToRoot(claim, node.id) ?? [];
   const onPath = new Set(path.map((edge) => edge.id));
@@ -32,7 +33,7 @@ export function renderNode(view, { index, briefs, route }) {
   const mechanism = claim.mechanisms.get(node.id);
 
   const left = el("div", "main-column",
-    section("Proposition", el("p", "proposition", node.proposition)),
+    title === node.proposition ? null : section("Proposition", el("p", "proposition", node.proposition)),
     stopped ? section("Why the audit stopped", el("p", stopped.auditLimit ? "audit-note" : "", stopped.text)) : null,
     mechanism ? section("Why it matters", el("p", "", mechanism)) : null,
     path.length ? section("What depends on it", el("p", "muted", "One path to the root claim."), el("ol", "steps", ...path.map((edge) => edgeItem(claim, edge, edge.target)))) : null,
@@ -77,7 +78,7 @@ export function renderNode(view, { index, briefs, route }) {
       isFrontier ? ["Frontiers", "#/frontiers"] : ["Claims", "#/claims"],
       [claim.raw.shortTitle, claimHref(claim)],
       [node.id]),
-    el("div", "node-title", heading(shorten(node.proposition, 120))),
+    el("div", "node-title", heading(title)),
     nodePills(node),
     ...(brief ? [copyBox(briefLine(briefs, brief.path))] : []),
     el("div", "two-column", left, right),
