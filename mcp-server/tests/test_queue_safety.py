@@ -61,7 +61,7 @@ def test_interrupted_write_leaves_nothing(store, queue, monkeypatch):
         raise OSError("disk full")
 
     monkeypatch.setattr(os, "link", fail)
-    with pytest.raises(OSError):
+    with pytest.raises(AtlasError, match="write_failed"):
         queue.submit(store, GOOD, AUTHOR)
     assert list(queue.dir.iterdir()) == []
 

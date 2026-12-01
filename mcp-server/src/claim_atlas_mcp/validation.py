@@ -96,7 +96,11 @@ def validate_dataset(store: Store) -> dict:
         _check_claim(claim, path, report)
         totals.update(claims=1, nodes=len(raw["nodes"]), edges=len(raw["edges"]))
         totals["frontiers"] += sum(n["type"] == FRONTIER for n in raw["nodes"])
-    for key in ("claims", "nodes", "edges", "frontiers"):
+        # Reverse review covered every edge that does not start at a frontier.
+        totals["reverseReviewedEdges"] += sum(
+            claim.nodes.get(e["source"], {}).get("type") != FRONTIER for e in raw["edges"]
+        )
+    for key in ("claims", "nodes", "edges", "frontiers", "reverseReviewedEdges"):
         if data["counts"][key] != totals[key]:
             report.error("count_mismatch", f"$.counts.{key}", f"says {data['counts'][key]}, found {totals[key]}")
     for index, record in enumerate(data["sharedDependencies"]):

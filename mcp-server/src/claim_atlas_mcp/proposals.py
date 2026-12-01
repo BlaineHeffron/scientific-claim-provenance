@@ -114,6 +114,8 @@ class Queue:
             os.link(temporary, path)
         except FileExistsError as error:
             raise AtlasError("id_collision", "a proposal with this id already exists; retry") from error
+        except OSError as error:
+            raise AtlasError("write_failed", f"could not write the proposal: {error.strerror or error}") from error
         finally:
             temporary.unlink(missing_ok=True)
         return path

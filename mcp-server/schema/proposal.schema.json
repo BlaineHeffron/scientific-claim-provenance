@@ -61,7 +61,8 @@
         "name": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 120
+          "maxLength": 120,
+          "pattern": "\\S"
         },
         "kind": {
           "enum": [
@@ -72,7 +73,8 @@
         "model": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 120
+          "maxLength": 120,
+          "pattern": "\\S"
         }
       }
     },
@@ -87,7 +89,8 @@
         "datasetId": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 120
+          "maxLength": 120,
+          "pattern": "\\S"
         },
         "claimsJsonSha256": {
           "type": "string",
@@ -123,12 +126,14 @@
     "rationale": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 3000
+      "maxLength": 3000,
+      "pattern": "\\S"
     },
     "resolvingEvidence": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 2000
+      "maxLength": 2000,
+      "pattern": "\\S"
     }
   },
   "allOf": [
@@ -350,22 +355,26 @@
         "sourceId": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 120
+          "maxLength": 120,
+          "pattern": "\\S"
         },
         "manifestation": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 160
+          "maxLength": 160,
+          "pattern": "\\S"
         },
         "locator": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 240
+          "maxLength": 240,
+          "pattern": "\\S"
         },
         "supportScope": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 800
+          "maxLength": 800,
+          "pattern": "\\S"
         }
       }
     },
@@ -387,7 +396,8 @@
         "proposition": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 1200
+          "maxLength": 1200,
+          "pattern": "\\S"
         },
         "status": {
           "$ref": "#/$defs/nodeStatus"
@@ -425,12 +435,14 @@
         "source": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 60,
+          "pattern": "\\S"
         },
         "target": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 60,
+          "pattern": "\\S"
         },
         "type": {
           "$ref": "#/$defs/edgeType"
@@ -438,7 +450,8 @@
         "statement": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 800
+          "maxLength": 800,
+          "pattern": "\\S"
         }
       }
     },
@@ -486,12 +499,14 @@
         "title": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 160
+          "maxLength": 160,
+          "pattern": "\\S"
         },
         "citation": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 240
+          "maxLength": 240,
+          "pattern": "\\S"
         },
         "recordUrl": {
           "type": "string",
@@ -506,7 +521,8 @@
         "rootClaim": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 1200
+          "maxLength": 1200,
+          "pattern": "\\S"
         },
         "nodes": {
           "type": "array",
@@ -540,7 +556,8 @@
               "proposition": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 1200
+                "maxLength": 1200,
+                "pattern": "\\S"
               },
               "status": {
                 "$ref": "#/$defs/nodeStatus"
@@ -594,7 +611,8 @@
         "statement": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 1200
+          "maxLength": 1200,
+          "pattern": "\\S"
         },
         "proposedChange": {
           "$ref": "#/$defs/change"
@@ -609,12 +627,14 @@
         "type": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 60,
+          "pattern": "\\S"
         },
         "proposition": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 1200
+          "maxLength": 1200,
+          "pattern": "\\S"
         },
         "status": {
           "$ref": "#/$defs/nodeStatus"
@@ -640,17 +660,20 @@
         "source": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 60,
+          "pattern": "\\S"
         },
         "target": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 60,
+          "pattern": "\\S"
         },
         "statement": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 800
+          "maxLength": 800,
+          "pattern": "\\S"
         }
       },
       "minProperties": 1

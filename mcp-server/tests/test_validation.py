@@ -81,6 +81,25 @@ def test_bad_proposals(store, name):
 
 
 @pytest.mark.parametrize(
+    "document",
+    [
+        body("new_source", LOCATOR | {"locator": "  "}, {"nodeId": "C1-F01"}),
+        body("new_source", LOCATOR | {"sourceId": "\t"}, {"nodeId": "C1-F01"}),
+        body("new_edge", EDGE | {"statement": " \n"}),
+        body("new_node", {"node": NODE | {"proposition": " "}, "edges": [NEW]}),
+        body("new_claim", claim_payload(title=" "), {"claim": "new-claim"}),
+        body("new_claim", claim_payload(citation=" "), {"claim": "new-claim"}),
+        body("new_claim", claim_payload(rootClaim=" "), {"claim": "new-claim"}),
+        body("challenge", {"aspect": "node", "statement": " "}, {"nodeId": "C1-N01"}),
+        body("new_edge", EDGE, rationale=" "),
+        body("new_edge", EDGE, resolvingEvidence=" "),
+    ],
+)
+def test_blank_text_is_rejected(store, document):
+    assert "schema" in codes(check(store, document))
+
+
+@pytest.mark.parametrize(
     "text",
     ["see /home/someone/x", "sources/pdfs/a.pdf", "ccq_ab12", "msg_ab12", "session_id", "sk-" + "a" * 24, "a Cookie here"],
 )
@@ -130,6 +149,7 @@ def damage(data_dir, change):
         (lambda d: d["claims"][0]["nodes"][1].update(locators=[]), "missing_locator"),
         (lambda d: d["claims"][0]["nodes"][1].update(type="guess"), "schema"),
         (lambda d: d["counts"].update(nodes=1), "count_mismatch"),
+        (lambda d: d["counts"].update(reverseReviewedEdges=92), "count_mismatch"),
         (lambda d: d["claims"][0]["nodes"].append(d["claims"][0]["nodes"][1]), "duplicate_id"),
         (lambda d: d["sharedDependencies"][0].update(node_refs=["C9-N01"]), "unknown_ref"),
     ],
