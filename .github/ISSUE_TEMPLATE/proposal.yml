@@ -1,0 +1,40 @@
+name: Submit a proposal
+description: Paste a proposal body prepared by you or your model, after checking it against the source.
+title: "[proposal] "
+body:
+  - type: input
+    id: atlas_ref
+    attributes:
+      label: Atlas ref
+      description: The claim slug and the node or edge id. For a new claim, its slug.
+      placeholder: rubens-kurlbaum/C1-F01
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal body
+      description: JSON with kind, target, payload, rationale and resolvingEvidence, as described in join.txt.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: How did you check each locator?
+      description: List each source, the copy you opened, and what you saw there. A model's answer is a lead, not a result.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model used, if any
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked each locator against the source myself, or said above that I could not.
+          required: true
+        - label: This contains no PDFs, institutional downloads, cookies, credentials or long extracts.
+          required: true

@@ -1,0 +1,141 @@
+{
+  "siteUrl": "https://blaineheffron.github.io/scientific-claim-provenance",
+  "claimsJsonSha256": "49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b",
+  "briefs": [
+    {
+      "ref": "rubens-kurlbaum/C1-ROOT",
+      "kind": "claim",
+      "path": "briefs/rubens-kurlbaum/claim.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F01",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F01.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F02",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F02.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F03",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F03.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F04",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F04.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F05",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F05.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F06",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F06.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F07",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F07.txt"
+    },
+    {
+      "ref": "rubens-kurlbaum/C1-F08",
+      "kind": "frontier",
+      "path": "briefs/rubens-kurlbaum/C1-F08.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-ROOT",
+      "kind": "claim",
+      "path": "briefs/grangier-anticorrelation/claim.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F01",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F01.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F02",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F02.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F03",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F03.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F04",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F04.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F05",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F05.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F06",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F06.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F07",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F07.txt"
+    },
+    {
+      "ref": "grangier-anticorrelation/C2-F08",
+      "kind": "frontier",
+      "path": "briefs/grangier-anticorrelation/C2-F08.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-ROOT",
+      "kind": "claim",
+      "path": "briefs/donadi-collapse/claim.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F01",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F01.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F02",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F02.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F03",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F03.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F04",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F04.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F05",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F05.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F06",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F06.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F07",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F07.txt"
+    },
+    {
+      "ref": "donadi-collapse/C3-F08",
+      "kind": "frontier",
+      "path": "briefs/donadi-collapse/C3-F08.txt"
+    }
+  ]
+}

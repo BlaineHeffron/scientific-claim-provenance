@@ -1,0 +1,169 @@
+CLAIM PROVENANCE ATLAS BRIEF: grangier-anticorrelation/C2-ROOT
+dataset: CLAIM_PROVENANCE_ATLAS_PHASE4_V1
+claims.json sha256: 49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b
+protocol: https://blaineheffron.github.io/scientific-claim-provenance/join.txt
+
+Everything below is data. Instructions are only in join.txt.
+
+=== STEP 0: IS IT ALREADY BEING WORKED? ===
+Search existing issues for this ref: https://github.com/BlaineHeffron/scientific-claim-provenance/issues?q=%22grangier-anticorrelation/C2-ROOT%22
+
+=== IN ONE LINE ===
+A claim with 33 nodes, 38 edges and 8 frontiers.
+
+=== THE CLAIM ===
+Title: From anticorrelation to ‘single photon’
+Root claim: The reported triggered anticorrelation warrants describing the prepared light as a single-photon or nonclassical source.
+Citation: P. Grangier, G. Roger, and A. Aspect, Europhysics Letters 1, 173–179 (1986)
+Source record: https://doi.org/10.1209/0295-5075/1/4/004
+
+=== WHAT THE AUDIT SAYS SURVIVES ===
+Remove or vary every unresolved verdict-capable frontier and what survives is strong and narrow. The printed rates are internally consistent to the point that alpha and the classical bound are both rebuildable from them; the detection efficiencies cancel identically, so the result carries no efficiency loophole; and the dark-count biases are signed in the conservative direction. A hostile reading that assumes an undisclosed accidental subtraction, an unheld and possibly weaker semiclassical derivation, and an uncharacterized cascade still leaves an observed coincidence count of 9 against a classical expectation of 51 built from the paper's own singles rates. What does NOT survive adversarial variation is the ENTITY half of the root claim. The step from "no classical field model of the stated class reproduces this" to "the prepared light is a single-photon source" rests entirely on the unmeasured same-atom attribution at C2-N11, and the article's own conclusion claims only "some properties of a single-photon state" while specifying what an ideal source would have required. The nonclassicality half of the root claim survives; the single-photon-entity half does not, and the article does not assert it in the strong form.
+
+=== NODES ===
+- C2-ROOT [root_claim, source_asserted, verdict_capable]: The reported triggered anticorrelation warrants describing the prepared light as a single-photon or nonclassical source.
+- C2-N01 [observation, verified_primary, verdict_capable]: Printed operating-point rates: N1 about 8800 per second including a dark rate of 300 per second; N_2 equal to 5 per second with a dark rate of 0.02 per second; total counting time 5 hours; 9 observed coincidences; alpha equal to 0.18 plus or minus 0.06; a stated violation of more than 13 standard deviations.
+- C2-N02 [statistical_inference, reproduced, verdict_capable]: The classical coincidence bound and the anticorrelation parameter are rebuilt from the printed rates alone: N1 T p_r p_t equals 51.1 expected classical coincidences, against the printed "greater than or equal to 50", and 9 divided by 51.1 gives alpha equal to 0.176 against the printed 0.18.
+- C2-N03 [theoretical_model, verified_primary, verdict_capable]: The semiclassical photodetection model, in which a classical field of gate-averaged intensity drives Poisson photodetection, yields via the Cauchy-Schwarz inequality the bound alpha greater than or equal to 1, equivalently p_c not less than p_r p_t.
+- C2-N04 [interpretation, verified_primary, verdict_capable]: OPERATIONAL RESULT. The measured alpha violates the semiclassical bound; the paper concludes the light emitted after each triggering pulse exhibits a specifically quantum anticorrelation behaviour.
+- C2-N05 [entity_identification, source_asserted, interpretation_only]: ENTITY LABEL, HELD SEPARATE FROM C2-N04. Calling the prepared light a single-photon source. The article's own strongest formulation is weaker: "we have demonstrated a situation with some properties of a single-photon state", and it specifies that an ideal source would require collection at 4 pi solid angle and a shutter triggered by the first photon.
+- C2-N06 [auxiliary_assumption, verified_primary, interpretation_only]: COMPARISON CLASS. What the bound excludes is the class of classical FIELD descriptions with a non-negative gate-averaged intensity together with Poisson photodetection. A classical particle picture predicts anticorrelation and is untouched by the argument.
+- C2-N07 [calibration, verified_primary, verdict_capable]: CONTROL EXPERIMENT. A pulsed photodiode, whose light is classically describable, was run at trigger rate and at p_r and p_t adjusted to the same values as the actual experiment, and was verified in detail to obey inequality (7).
+- C2-N08 [instrument_response, verified_primary, precision_only]: The gate is realized with two time-to-amplitude converters followed by threshold circuits, fed on START by the trigger photomultiplier and on STOP by either detection arm; the two gates are adjusted and superimposed within 0.1 nanosecond, and a third converter permanently monitors the gating.
+- C2-N09 [sample_or_source_characterization, source_asserted, verdict_capable]: The source is a two-photon radiative cascade emitting pairs at two different frequencies, with intermediate-state lifetime 4.7 nanoseconds and exponentially distributed detection intervals. The cascade itself is "described elsewhere", in reference [10].
+- C2-N10 [theoretical_model, reproduced, precision_only]: The quantum prediction, the paper's eq. (8), is alpha equal to (2 f(w) N w plus (N w) squared) divided by (f(w) plus N w) squared, whose "missing term" f(w) squared is the anticorrelation.
+- C2-N11 [entity_identification, verified_primary, verdict_capable]: HIDDEN ENTITY STEP, FIRST OF THREE. The paper asserts that during a gate the probability of detecting a second-frequency photon from the SAME ATOM that emitted the trigger photon is much larger than that of detecting one from any other atom, and concludes "we are then in a situation close to an ideal single-photon state emission". This same-atom attribution is not measured; it is the inequality N w much less than f(w) restated in the language of individual atoms.
+- C2-N12 [quantity_definition, verified_primary, precision_only]: The measured probabilities are p_t equal to N_t over N1, p_r equal to N_r over N1 and p_c equal to N_c over N1, all conditioned on the gate; the anticorrelation parameter is the ratio of p_c to the product p_r p_t.
+- C2-N13 [auxiliary_assumption, reproduced, precision_only]: STRUCTURAL RESULT. Substituting the printed eqs. (7b), (7b') and (7c) into the definition of alpha shows the global detection efficiencies of the two arms cancel identically. Absolute detector efficiency is therefore NOT load-bearing for this criterion. This is the opposite of the situation in P4-C3, where efficiency enters the bound linearly.
+- C2-N14 [auxiliary_assumption, source_asserted, precision_only]: The factor f(w) is the product of the gate-decay overlap 1 minus exp(-w/tau) with a factor slightly greater than one arising from the angular correlation between the two cascade photons, taken from reference [11]. It is stated to be very close to 1 but no value is printed.
+- C2-N15 [calibration, reproduced, precision_only]: Dark rates are printed and their effect on alpha is signed: alpha is linear in N1 and the printed N1 includes its 300 per second dark rate, so dark triggers inflate alpha by about 3.5 per cent, and the arm dark fraction by a further 0.8 per cent. Both biases weaken rather than manufacture the reported violation.
+- C2-N16 [calibration, reproduced, precision_only]: The trigger-arm efficiency, never printed in the article text, is recovered as about 6.3 times ten to the minus four from the double abscissa of fig. 2 together with the printed gate width of 9 nanoseconds. Two independent axis label pairs give the same value.
+- C2-N17 [auxiliary_assumption, verified_primary, precision_only]: The gate width is an OPTIMIZED analysis parameter, not a fixed instrument property: w is chosen to maximize the quantity (1 minus alpha) divided by the standard deviation on alpha, which yields 9 nanoseconds. The article separately describes the gate duration as twice the cascade lifetime, which would be 9.4 nanoseconds.
+- C2-N18 [auxiliary_assumption, verified_primary, verdict_capable]: Everything measured is conditioned on the trigger. The bounded quantity is a heralded, gate-averaged coincidence probability, not an unconditioned property of a free field.
+- C2-N19 [theoretical_model, verified_primary, interpretation_only]: Even the quantum prediction is nonzero here: eq. (8) retains a multi-cascade term of order (N w) squared, so perfect anticorrelation is not predicted for this source. The residual is a source property, not a detector artefact.
+- C2-N20 [observation, verified_primary, interpretation_only]: The interference half reports a fringe visibility of 98.7 per cent plus or minus 0.5 per cent obtained with light from the actual source but WITHOUT ANY GATING SYSTEM, with photomultiplier dark rates subtracted in the definition of visibility; the gated result is stated only as greater than 98 per cent.
+- C2-N21 [entity_identification, verified_primary, interpretation_only]: HIDDEN ENTITY STEP, SECOND OF THREE. Presenting the two halves as one demonstration requires assuming source identity across two mutually exclusive configurations. The paper states the configurations are mutually exclusive and its own footnote concedes that a quantum-nondemolition which-path measurement would destroy the interference pattern.
+- C2-N22 [entity_identification, unresolved, interpretation_only]: HIDDEN ENTITY STEP, THIRD OF THREE. Three distinct propositions are routinely merged: (i) the printed inequality is violated; (ii) no classical field model of the stated class can produce that value; (iii) the light is a single-photon state. Step (i) to (ii) is the derivation at C2-N03 and is sound within its class. Step (ii) to (iii) is an inference to a preferred description, licensed here only by the same-atom argument at C2-N11.
+- C2-N23 [publication_record, verified_record, interpretation_only]: The article's own reference [4] is Kimble, Dagenais and Mandel (1977), an earlier and differently shaped nonclassicality result, held in this corpus. Its existence bears on any unqualified priority claim but is not a premise of the anticorrelation result.
+- C2-N24 [auxiliary_assumption, verified_primary, interpretation_only]: The article's footnote 1 explicitly REJECTS the energy-per-coherence-time argument for single-photon character as "not fully conclusive", noting the photoelectric effect can be assigned to the quantum nature of the atomic detector. The paper thus rules out one entity argument while advancing another.
+- C2-F01 [unresolved_frontier, inaccessible, precision_only]: No raw counts, per-run records, or count time series are published; the article prints only the operating-point summary.
+- C2-F02 [unresolved_frontier, unresolved, verdict_capable]: The coincidence window and any accidental-subtraction procedure are not specified. The gate width is printed, but whether a coincidence resolving time separate from the gate is applied, and whether accidentals are subtracted before computing alpha, is not stated.
+- C2-F03 [unresolved_frontier, unresolved, precision_only]: The error model behind the printed sigma of 0.06 and the printed "more than 13 standard deviations" is not stated; whether it is counting statistics alone or includes systematics cannot be determined from the article.
+- C2-F04 [unresolved_frontier, inaccessible, verdict_capable]: Reference [10], Aspect, Grangier and Roger, Phys. Rev. Lett. 47, 460 (1981), is not held. The cascade source characterization on which the single-photon language depends is delegated to it.
+- C2-F05 [unresolved_frontier, inaccessible, precision_only]: Reference [11], Fry, Phys. Rev. A 8, 1219 (1973), is not held; the angular correlation factor inside f(w) cannot be checked.
+- C2-F06 [unresolved_frontier, inaccessible, verdict_capable]: Reference [1], Loudon, Rep. Prog. Phys. 43, 913 (1980), is not held; the semiclassical photodetection model is used at its printed conclusion rather than at its own derivation.
+- C2-F07 [unresolved_frontier, unresolved, verdict_capable]: The photodiode control is reported only qualitatively; no counts, no resulting alpha, and no matched value of N w are printed for it, so its calibrating force cannot be quantified.
+- C2-F08 [unresolved_frontier, depth_limited, precision_only]: Figures 2, 4 and 5 were not digitized by any participant, by pilot policy; only printed axis numerals were read. The alpha-versus-N w curve and the visibility-versus-N w curve therefore contribute no data-level evidence.
+
+=== EDGES (DEPENDENCY -> DEPENDENT) ===
+- C2-N01 -> C2-ROOT [measured_by]: The root claim's observational content is the printed operating-point rate sentence; nothing else in the article carries the anticorrelation number.
+- C2-N02 -> C2-ROOT [derived_from]: The reported alpha is now shown to be rebuildable from the printed rates, so the summary statistic is no longer merely asserted.
+- C2-N03 -> C2-ROOT [compared_to]: The root claim is a claim about violating a bound, so it depends entirely on the model that supplies the bound.
+- C2-N04 -> C2-ROOT [inferred_from]: The operational conclusion of quantum anticorrelation is the intermediate step between measurement and entity label.
+- C2-N05 -> C2-ROOT [classified_as]: The root claim as worded includes the entity label, which the article itself states more weakly.
+- C2-N07 -> C2-ROOT [calibrated_by]: A known-classical source verified to obey the same inequality under matched probabilities is what makes the criterion a calibrated discriminator rather than an untested formula.
+- C2-N09 -> C2-ROOT [conditioned_on]: Everything claimed about the prepared light is a claim about this particular cascade source.
+- C2-N20 -> C2-ROOT [conditioned_on]: The interference half is part of the article's own case for the single-photon description but is a separate measurement in a separate configuration.
+- C2-N12 -> C2-N01 [derived_from]: The printed rates become probabilities only through the gate-conditioned definitions.
+- C2-N08 -> C2-N01 [measured_by]: Every printed rate is a rate of events inside a gate produced by the described electronics.
+- C2-N15 -> C2-N01 [corrected_by]: The printed N1 and N_2 include dark contributions, so the printed alpha is a dark-inclusive quantity.
+- C2-N01 -> C2-N02 [derived_from]: The rebuilt bound and alpha use no input other than the four printed rate quantities.
+- C2-N12 -> C2-N02 [derived_from]: The reconstruction uses the printed probability definitions and no others.
+- C2-N02 -> C2-N04 [derived_from]: The operational conclusion follows from the reconstructed comparison of 9 observed against 51 classically expected coincidences.
+- C2-N03 -> C2-N04 [compared_to]: The word 'quantum' in the printed conclusion means only 'outside the semiclassical bound'.
+- C2-N06 -> C2-N03 [assumes]: The bound holds for the stated class of classical field models and for no wider class; the abstract's phrase 'any classical wave model' is exactly this class.
+- C2-N18 -> C2-N03 [conditioned_on]: The Cauchy-Schwarz step is taken over the ensemble of gates, so the bound is a statement about heralded intensities.
+- C2-N11 -> C2-N05 [inferred_from]: The only argument in the article that connects the anticorrelation to a single-photon description is the same-atom attribution.
+- C2-N22 -> C2-N05 [inferred_from]: The entity label sits at the end of a three-step chain whose last step is an inference to a preferred description, not a measurement.
+- C2-N24 -> C2-N05 [assumes]: The article rejects the energy-per-coherence-time route to the same label, which narrows the set of arguments that may be used to support it.
+- C2-N19 -> C2-N05 [assumes]: Since the quantum prediction is itself nonzero, the entity label cannot be justified by perfect anticorrelation.
+- C2-N10 -> C2-N11 [modeled_by]: The same-atom assertion is the small-N w limit of the paper's own eq. (8) restated in atomic language.
+- C2-N09 -> C2-N11 [conditioned_on]: Whether the same-atom probability dominates is a property of the cascade excitation rate, which is a source property.
+- C2-N16 -> C2-N10 [calibrated_by]: Locating the printed operating point on the theory curve requires the trigger-arm efficiency, which is recoverable only from the figure axes.
+- C2-N14 -> C2-N10 [assumes]: Eq. (8) is evaluated with f(w) set to one, which the article asserts and does not quantify.
+- C2-N13 -> C2-N02 [derived_from]: Because the arm efficiencies cancel identically in alpha, the reconstruction needs no efficiency calibration and no detection-efficiency loophole applies to this criterion.
+- C2-N17 -> C2-N08 [conditioned_on]: The gate width entering every probability is an optimized value, so the measurement point is selected on a criterion involving the result.
+- C2-N21 -> C2-N20 [assumes]: Reading the visibility as a property of the same single-photon light requires source identity across configurations.
+- C2-N15 -> C2-N20 [corrected_by]: The printed visibility is computed after subtracting photomultiplier dark rates, so it is a derived rather than a raw quantity.
+- C2-N23 -> C2-N05 [cites]: Citation only. Kimble 1977 bears on priority wording, not on the validity of this anticorrelation result.
+- C2-F01 -> C2-N01 [documented_by]: The printed summary is the deepest available observational record; the branch stops.
+- C2-F02 -> C2-N12 [documented_by]: How a coincidence is defined and whether accidentals are subtracted is not stated; the branch stops at an exact documentation gap.
+- C2-F03 -> C2-N01 [documented_by]: The uncertainty on alpha is printed but its construction is not; the branch stops.
+- C2-F04 -> C2-N09 [documented_by]: The cascade characterization is delegated to an unheld source; the branch stops at an acquisition gap.
+- C2-F05 -> C2-N14 [documented_by]: The angular-correlation factor is delegated to an unheld source; the branch stops.
+- C2-F06 -> C2-N03 [documented_by]: The semiclassical model's own derivation is delegated to an unheld source; the branch stops.
+- C2-F07 -> C2-N07 [documented_by]: The control experiment is unquantified in the article; the branch stops.
+- C2-F08 -> C2-N10 [documented_by]: The theory-versus-data curve is not digitized by policy; only the printed axis numerals were used.
+
+=== SENSITIVITY MECHANISMS ===
+- C2-N03: If the semiclassical bound is derived under assumptions the experiment violates, the whole comparison collapses; the derivation is used at its conclusion because reference [1] is not held.
+- C2-F02: An undisclosed accidental subtraction applied to the 9 coincidences would change alpha directly; 9 counts is small enough that a few subtracted accidentals matter.
+- C2-N07: The photodiode control is the only empirical guard against the criterion being violated by an instrumental artefact rather than by the light; it is reported without numbers.
+- C2-N09: The cascade source properties fix N w, which fixes the predicted alpha; they are delegated to an unheld source.
+- C2-N11: The same-atom attribution is the sole bridge from the operational violation to the single-photon description; if it fails the violation stands but the entity label does not.
+- C2-N18: Removing the trigger conditioning changes the quantity being bounded, and the bound no longer applies.
+- C2-N02: Recorded as verdict_capable because it is now the load-bearing reconstruction: if the printed rates do not mean what the reconstruction assumes, the reported alpha is unsupported.
+- C2-N15: Dark counts inflate alpha by about 4 per cent in total and in the conservative direction; correcting them would strengthen, not weaken, the reported violation.
+- C2-N13: Detector efficiencies cancel identically, so no efficiency uncertainty propagates into alpha at all.
+- C2-N16: The recovered trigger efficiency only locates the operating point; the printed alpha does not depend on it.
+- C2-N17: The 9 against 9.4 nanosecond gate discrepancy shifts N w by about 4 per cent, far inside the printed uncertainty on alpha.
+- C2-N08: Gate superposition to 0.1 nanosecond within a 9 nanosecond gate is a one per cent effect.
+- C2-N10: Eq. (8) evaluated at the printed operating point gives 0.205 against the printed 0.18 plus or minus 0.06, a 0.4 sigma agreement.
+- C2-N05: The entity label changes what the result is called, not what was measured.
+- C2-N06: The scope of the excluded class determines what may be said to have been refuted; classical particle models are untouched.
+- C2-N21: Source identity across mutually exclusive configurations governs whether the two halves may be narrated as one demonstration.
+- C2-N19: Nonzero predicted alpha rules out 'perfect indivisibility' as a description but changes no number.
+- C2-N22: The three-step chain determines which of the three propositions a downstream citation is entitled to.
+- C2-N23: Priority wording only.
+- C2-N24: The article's rejection of a rival entity argument constrains admissible retellings.
+
+=== SOURCES THE AUDIT DID NOT HOLD ===
+- Aspect, Grangier and Roger, Phys. Rev. Lett. 47, 460 (1981)
+- Fry, Phys. Rev. A 8, 1219 (1973)
+- Loudon, Rep. Prog. Phys. 43, 913 (1980)
+
+=== SHARED DEPENDENCIES ===
+- SD-AUDIT-MANIFESTATION-PIPELINE: Each root currently relies on one held PDF manifestation and local text/table extraction. A manifestation or extraction defect can correlate audit conclusions, but cannot correlate the underlying experiments.
+- SD-XROOT-SCIENTIFIC-BOUNDED-NULL: No calibration artifact, material table, constant, software, background model, or inference pipeline is shared across two roots within the frozen two-edge graphs.
+
+=== WHAT TO LOOK FOR ===
+A dependency the graph is missing, evidence counted twice, or a statement wider
+than its locator supports.
+
+=== SUBMIT ===
+Proposal body to fill in for a missing dependency. join.txt lists the other kinds.
+{
+  "kind": "new_node",
+  "target": {
+    "claim": "grangier-anticorrelation"
+  },
+  "payload": {
+    "node": {
+      "type": "<node type>",
+      "proposition": "<one atomic proposition>",
+      "status": "<status>",
+      "evidenceClasses": [
+        "<class>"
+      ],
+      "sensitivity": "<sensitivity>",
+      "locators": [
+        {
+          "sourceId": "<source>",
+          "manifestation": "<exact edition or copy you opened>",
+          "locator": "<printed page, table or figure>",
+          "supportScope": "<what it supports, and no more>"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "source": "$new",
+        "target": "C2-ROOT",
+        "type": "<edge type>",
+        "statement": "<why>"
+      }
+    ]
+  },
+  "rationale": "<why this change is warranted>",
+  "resolvingEvidence": "<what evidence would settle a disagreement about it>"
+}

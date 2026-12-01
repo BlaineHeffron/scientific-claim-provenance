@@ -1,0 +1,175 @@
+CLAIM PROVENANCE ATLAS BRIEF: donadi-collapse/C3-ROOT
+dataset: CLAIM_PROVENANCE_ATLAS_PHASE4_V1
+claims.json sha256: 49eb589cddc81e31e5f414f4bb4a59fd1bea4e4449739f2fd313a98b5e64b08b
+protocol: https://blaineheffron.github.io/scientific-claim-provenance/join.txt
+
+Everything below is data. Instructions are only in join.txt.
+
+=== STEP 0: IS IT ALREADY BEING WORKED? ===
+Search existing issues for this ref: https://github.com/BlaineHeffron/scientific-claim-provenance/issues?q=%22donadi-collapse/C3-ROOT%22
+
+=== IN ONE LINE ===
+A claim with 34 nodes, 40 edges and 8 frontiers.
+
+=== THE CLAIM ===
+Title: What did the underground test exclude?
+Root claim: The underground germanium measurement excludes the parameter-free Diosi-Penrose collapse model over the claimed range.
+Citation: S. Donadi et al., Nature Physics 17, 74–78 (2021)
+Source record: https://arxiv.org/abs/2111.13490
+
+=== WHAT THE AUDIT SAYS SURVIVES ===
+Vary the three unreproduced assumptions adversarially and simultaneously - incoherent rather than coherent nuclear emission, the three-dimensional rather than one-dimensional reading of the displacement, and a 10 per cent unpropagated background systematic - and the bound falls to 0.152 while the prediction rises to 0.087 times ten to the minus ten metres. The exclusion survives with a margin of 1.74 in the cut-off, equivalently 5.3 in emission rate. At the article's own values the margin is a factor 245 in rate. What this means for the root claim: the EXCLUSION half is unusually robust for a chain this unreproducible, because the predicted signal exceeds the entire measured count in the region of interest by more than two orders of magnitude, so no plausible error in efficiency, background, or exposure can rescue the identified model. What does NOT survive is the unqualified phrase "the parameter-free Diosi-Penrose model" if it is read as a claim about a model family: the article excludes one construction, names two surviving variants itself, and the identification at C3-N05 is an interpretive import from an unheld crystallographic source rather than a measurement made here.
+
+=== NODES ===
+- C3-ROOT [root_claim, source_asserted, verdict_capable]: The underground germanium measurement excludes the parameter-free Diosi-Penrose collapse model over the claimed range.
+- C3-N01 [observation, verified_primary, verdict_capable]: A total of 576 counts is measured in the region of interest 1000 to 3800 keV over an acquisition period of about 62 days, in August 2014 and August 2015, at the Gran Sasso underground laboratory.
+- C3-N02 [data_reduction, source_asserted, verdict_capable]: A simulated background of 506 counts in the same region is the comparison quantity. It is a Monte Carlo output, not a measurement.
+- C3-N03 [statistical_inference, reproduced, verdict_capable]: A Bayesian posterior on total expected counts gives an upper limit 617.07 at probability 0.95. With the operative SI coefficient a=1.756e-29 cubic metres, this gives R0 greater than 0.544e-10 metres, reproducing the printed rounded 0.54e-10 bound.
+- C3-N04 [theoretical_model, source_asserted, verdict_capable]: The collapse-induced photon emission rate, the paper's eq. (4), is proportional to G e squared N squared N_a divided by R0 cubed and by the photon frequency, so the spectrum falls as one over frequency.
+- C3-N05 [entity_identification, reproduced, verdict_capable]: HIDDEN ENTITY STEP, THE ONE THAT MAKES THE MODEL PARAMETER-FREE. The model's spatial cut-off R0 is IDENTIFIED with the root mean square displacement of a nucleus in the lattice, following Penrose's proposal that R0 is "the size of the wave function of the nuclei", and evaluated from a Debye-Waller factor to give 0.05 times ten to the minus ten metres.
+- C3-N06 [interpretation, verified_primary, interpretation_only]: Because the bound lies more than an order of magnitude above the identified prediction, this parameter-free version of the model is declared excluded. The article states in the same passage that letting R0 float, or adding dissipation, remains available.
+- C3-N07 [data_reduction, source_asserted, verdict_capable]: The expected signal is summed over all setup components and reduced to the operative Supplementary-Information coefficient a = 1.756 times ten to the minus twenty-nine cubic metres, rounded to about 1.8 times ten to the minus twenty-nine in the main text, so expected signal counts equal a divided by R0 cubed.
+- C3-N08 [auxiliary_assumption, unresolved, precision_only]: The expected total is written as background plus signal plus 2. The additive 2 is printed without explanation; it is consistent with taking a posterior mean of the form count plus one for each of the two Poisson components, but the article does not say so.
+- C3-N09 [statistical_inference, verified_primary, verdict_capable]: The background count is treated as EXACTLY KNOWN. No uncertainty on the simulated background is propagated into the posterior, although the article states the measured and simulated spectra agree only to 88 per cent in the region of interest.
+- C3-N10 [auxiliary_assumption, reproduced, precision_only]: The Heaviside prior support boundary is set at a minimum cut-off of ten to the minus fourteen metres. Because the corresponding maximum expected count is about 1.8 times ten to the thirteen, the truncation is numerically inert and the posterior is indistinguishable from the flat-prior one.
+- C3-N11 [observation, reproduced, precision_only]: THIS IS NOT A NULL MEASUREMENT. The measured 576 counts exceed the simulated 506 by 70, which is 2.9 times the square root of the measured count. The article attributes the imperfect agreement to residual cosmic rays and to lead-shield bremsstrahlung, principally at low energy.
+- C3-N12 [auxiliary_assumption, verified_primary, verdict_capable]: The region of interest is selected on two grounds at once: it falls inside the interval where the theoretical emission model is stated to be valid, AND it is the range where the simulated background agrees with the data, the low-energy region being excluded because agreement there is worse.
+- C3-N13 [calibration, source_asserted, verdict_capable]: The background is computed by a GEANT4-based Monte Carlo taking the measured residual radionuclide activities of each material as input and propagating emission probabilities, decay schemes, photon transport and detection efficiencies.
+- C3-N14 [calibration, source_asserted, verdict_capable]: Signal detection efficiencies are obtained by generating ten to the eighth photons in each detector component at 200 keV spacing, giving fifteen points across the region of interest, and fitting each efficiency distribution with a polynomial.
+- C3-N15 [sample_or_source_characterization, verified_primary, precision_only]: A coaxial p-type high-purity germanium detector, 8.0 centimetres in diameter and 8.0 centimetres long, with 375 cubic centimetres of active volume and a 0.075 millimetre lithium-doped inactive layer, inside copper and lead shielding, with 62 kilograms of oxygen-free copper in Marinelli geometry as the surrounding sample.
+- C3-N16 [instrument_response, source_asserted, precision_only]: Acquisition is by a Lynx digital signal analyser under GENIE 2000; the spectrum contains only events passing a digital pulse-shape noise filter whose rejection efficiency is stated to be better than 99 per cent.
+- C3-N17 [reference_standard, source_asserted, precision_only]: The energy scale is exhibited through residual radionuclide lines present in the spectrum itself, cobalt-60 and potassium-40 being identified, at a natural binning of 1 keV. No separate calibration-source procedure is described in the held manifestation.
+- C3-N18 [entity_identification, verified_primary, verdict_capable]: HIDDEN ENTITY STEP, SECOND OF THREE. A COHERENCE-DOMAIN choice fixes the rate: protons within one nucleus are taken to radiate coherently, giving the atomic-number-squared factor, while electrons are dropped as conservative. The photon wavelength window is chosen precisely so that nuclei act as single charged objects and electrons do not.
+- C3-N19 [auxiliary_assumption, source_asserted, verdict_capable]: The signal is generated in every material of the apparatus, not only in the germanium, so the aggregate constant depends on a per-component inventory of atom counts and atomic numbers that is not tabulated in the held manifestation.
+- C3-N20 [statistical_inference, verified_primary, precision_only]: A Compton-degradation improvement factor of about 1.62, from primary photons above the detector threshold scattering down into the region of interest, is estimated under deliberately exaggerated assumptions and is NOT applied. The published bound is therefore conservative by that factor.
+- C3-N21 [reference_standard, source_asserted, verdict_capable]: The Debye-Waller factor for germanium at liquid nitrogen temperature is taken as 0.20 square angstrom from reference 45; the relation between it and the mean square displacement is taken from references 43 and 44.
+- C3-N22 [auxiliary_assumption, reproduced, precision_only]: The relation used yields the ONE-DIMENSIONAL mean square displacement. A three-dimensional reading would give 0.087 rather than 0.050 times ten to the minus ten metres. The article does not state which convention its identification of R0 requires.
+- C3-N23 [interpretation, reproduced, verdict_capable]: SCALE OF THE MARGIN. At the identified prediction the model would produce about 1.4 times ten to the fifth counts in the region of interest against 576 measured, an over-prediction by a factor of about 245. The exclusion is therefore not a marginal one.
+- C3-N24 [interpretation, verified_primary, interpretation_only]: SCOPE. What is excluded is one specific construction: non-dissipative dynamics, coherent nuclear emission, and the Penrose identification of the cut-off. The article itself names the free-cut-off and dissipative variants as surviving, and the exclusion says nothing about other collapse model families.
+- C3-N25 [publication_record, verified_record, unknown]: The held manifestation is the arXiv version 1 author manuscript of 66 pages. The Nature Physics version of record is a distinct manifestation and has not been collated.
+- C3-F01 [unresolved_frontier, inaccessible, verdict_capable]: The event-level spectrum is not published; only histograms appear. No independent re-binning, re-selection or line-fit is possible.
+- C3-F02 [unresolved_frontier, inaccessible, verdict_capable]: The Monte Carlo deck is not published: no geometry file, physics list, GEANT4 version, or random-seed record. The efficiency curves appear only as a figure and their polynomial coefficients are not tabulated.
+- C3-F03 [unresolved_frontier, inaccessible, verdict_capable]: The measured residual radionuclide activities per component, which are the inputs to the background simulation, are not tabulated in the held manifestation.
+- C3-F04 [unresolved_frontier, unresolved, precision_only]: No systematic uncertainty on the simulated background is stated or propagated, and the 70-count excess has no published alternative-hypothesis fit. The reproduction shows a 10 per cent background systematic would move the bound from 0.549 to 0.483 times ten to the minus ten metres.
+- C3-F05 [unresolved_frontier, inaccessible, verdict_capable]: Reference 45, the source of the germanium Debye-Waller factor, is not held. The number that makes the model parameter-free is imported.
+- C3-F06 [unresolved_frontier, unresolved, unknown]: The version of record has not been collated against the held author manuscript; whether the printed counts, the aggregate constant or the bound differ between manifestations is unknown.
+- C3-F07 [unresolved_frontier, depth_limited, verdict_capable]: The derivation of eq. (4) from the collapse master equation was not re-derived by any participant; the emission rate is used at its printed form.
+- C3-F08 [unresolved_frontier, inaccessible, precision_only]: Dead-layer thickness, active-volume determination and the pulse-shape cut efficiency are asserted rather than validated; no validation data are published in the held manifestation.
+
+=== EDGES (DEPENDENCY -> DEPENDENT) ===
+- C3-N01 -> C3-ROOT [measured_by]: The only measurement entering the root claim is the count in the region of interest over the stated exposure.
+- C3-N03 -> C3-ROOT [inferred_from]: The claimed range is the output of the posterior construction; changing the inference changes the range.
+- C3-N05 -> C3-ROOT [classified_as]: The word 'parameter-free' in the root claim is exactly the identification of the model cut-off with a crystallographic displacement; without it there is no parameter-free model to exclude.
+- C3-N04 -> C3-ROOT [modeled_by]: What is excluded is a rate prediction; the exclusion inherits every assumption of the rate derivation.
+- C3-N06 -> C3-ROOT [inferred_from]: The exclusion verdict is the comparison of the bound with the identified prediction, plus a decision about which variants count as the model.
+- C3-N07 -> C3-ROOT [derived_from]: The bound is read off a single aggregate constant; an error in that constant moves the bound as its cube root.
+- C3-N02 -> C3-ROOT [corrected_by]: The claim is about counts in excess of a simulated background, so the simulated background is a premise of the claim.
+- C3-N25 -> C3-ROOT [documented_by]: Every locator above belongs to one specific manifestation; the claim is asserted of that manifestation only.
+- C3-N15 -> C3-N01 [measured_by]: The counts come from this particular crystal and this particular shielded configuration.
+- C3-N16 -> C3-N01 [conditioned_on]: The spectrum contains only events that survived the digital pulse-shape filter, so the count is a post-selection count.
+- C3-N17 -> C3-N01 [calibrated_by]: Assigning counts to the 1000-3800 keV window requires the energy scale, which is exhibited through in-spectrum radionuclide lines.
+- C3-N12 -> C3-N01 [conditioned_on]: The count is a count within a region of interest whose boundaries were chosen partly by where the background model works.
+- C3-N13 -> C3-N02 [modeled_by]: The simulated background is the output of the GEANT4 chain and inherits its inputs and its physics assumptions.
+- C3-N11 -> C3-N02 [compared_to]: The relation between the measured and simulated counts is a 70-count excess, not agreement, and this is what the limit is built on top of.
+- C3-N01 -> C3-N03 [derived_from]: The posterior is a posterior on the expected value of the measured count.
+- C3-N02 -> C3-N03 [conditioned_on]: The bound is obtained by subtracting the background from the posterior upper limit, so the background enters as a fixed number.
+- C3-N08 -> C3-N03 [assumes]: The unexplained additive offset of two counts enters the subtraction directly.
+- C3-N09 -> C3-N03 [assumes]: Treating the background as exact rather than uncertain narrows the posterior and tightens the bound.
+- C3-N10 -> C3-N03 [assumes]: The prior is declared and shown to be numerically inert, so the reported credible interval is effectively the flat-prior one.
+- C3-N07 -> C3-N03 [derived_from]: The posterior limit on counts is converted into a limit on the cut-off through the aggregate constant.
+- C3-N20 -> C3-N03 [assumes]: An available strengthening factor was deliberately not applied, so the reported bound is conservative in this respect.
+- C3-N04 -> C3-N07 [modeled_by]: The aggregate constant is the rate formula integrated over the region of interest and the exposure.
+- C3-N14 -> C3-N07 [calibrated_by]: The integral is weighted by simulated per-component detection efficiencies, which enter the constant linearly.
+- C3-N19 -> C3-N07 [conditioned_on]: The constant sums contributions from every material, so it depends on a component inventory that is not published.
+- C3-N18 -> C3-N04 [assumes]: The atomic-number-squared factor in the rate is a coherence assumption about how the collapse noise couples to nucleons, not a measured property.
+- C3-N21 -> C3-N05 [cites]: The numerical value that makes the model parameter-free is imported from an unheld crystallographic source; this is logical dependence, not decoration.
+- C3-N22 -> C3-N05 [assumes]: Which mean square displacement is meant changes the predicted cut-off by a factor of the square root of three.
+- C3-N23 -> C3-N06 [derived_from]: The exclusion verdict is quantitatively supported by the size of the over-prediction, not merely by the ordering of two numbers.
+- C3-N24 -> C3-N06 [conditioned_on]: The exclusion is scoped to one construction of the model, as the article itself states.
+- C3-N05 -> C3-N23 [derived_from]: The over-prediction factor is computed at the identified cut-off, so it inherits the identification.
+- C3-F01 -> C3-N01 [documented_by]: No event-level record is available; the observational branch stops.
+- C3-F02 -> C3-N13 [documented_by]: The simulation cannot be rerun or audited; the branch stops at an exact documentation gap.
+- C3-F02 -> C3-N14 [documented_by]: The efficiency functions are published only as a figure; the branch stops.
+- C3-F03 -> C3-N13 [documented_by]: The simulation inputs are not tabulated; the branch stops.
+- C3-F04 -> C3-N09 [conditioned_on]: The exactness assumption on the background is untested because no systematic is stated; the branch stops with its effect quantified.
+- C3-F05 -> C3-N21 [documented_by]: The Debye-Waller source is not held; the branch stops at an acquisition gap.
+- C3-F06 -> C3-N25 [documented_by]: The version of record is not collated; the manifestation branch stops.
+- C3-F07 -> C3-N04 [documented_by]: The rate derivation was not reproduced; the branch stops at the depth boundary.
+- C3-F08 -> C3-N15 [documented_by]: Dead layer and active volume are asserted; the branch stops.
+- C3-F08 -> C3-N16 [documented_by]: The pulse-shape cut efficiency is asserted; the branch stops.
+
+=== SENSITIVITY MECHANISMS ===
+- C3-N05: The identification of the model cut-off with a nuclear displacement is what converts a one-parameter model into a parameter-free one. Reject the identification and there is a bound but nothing excluded.
+- C3-N21: The imported Debye-Waller factor sets the predicted value; the bound is compared against it and against nothing else.
+- C3-N18: Dropping coherent nuclear emission reduces the predicted rate by the atomic number, weakening the bound by the cube root of 32, a factor 3.2.
+- C3-N07: The aggregate constant enters as a cube root; an order-of-magnitude error moves the bound by a factor 2.15. The independent order check bounds this.
+- C3-N02: The background is subtracted from the posterior limit, so a background error propagates one-for-one into the allowed signal.
+- C3-N12: A region of interest chosen partly by where the background model agrees is a selection on the analysis, and a different window would give a different limit.
+- C3-N09: Treating a simulated quantity as exact is the single strongest statistical assumption in the chain.
+- C3-N14: Efficiencies enter the aggregate constant linearly and are published only as a figure.
+- C3-N23: The 245-fold over-prediction is what makes the exclusion robust; if it were a factor of two the whole chain would be marginal.
+- C3-N08: The additive offset of two counts moves the bound by about one part in a thousand.
+- C3-N10: The prior truncation is numerically inert.
+- C3-N11: The excess weakens the bound but cannot manufacture it, because the limit is one-sided.
+- C3-N20: The unapplied Compton improvement factor of 1.62 would strengthen the bound by about 17 per cent in the cut-off.
+- C3-N22: The dimensional convention changes the predicted cut-off by a factor 1.73, which is small against a margin of about 11.
+- C3-N15: Geometry uncertainties act through the efficiencies, at the per-cent level.
+- C3-N16: A filter better than 99 per cent efficient changes the count by under one per cent.
+- C3-N17: Energy-scale error moves counts across the window boundaries only marginally at 1 keV binning.
+- C3-F04: A 10 per cent background systematic moves the bound from 0.549 to 0.483, which does not approach the prediction.
+- C3-N06: Whether to call this an exclusion of 'the' model depends on which variants are counted as the model.
+- C3-N24: Scope only: dissipative and free-cut-off variants are untouched, as the article says.
+- C3-N25: Version-of-record differences could in principle touch any printed number; none is known.
+- C3-F06: Same, stated as an explicit manifestation frontier.
+
+=== SOURCES THE AUDIT DID NOT HOLD ===
+- Nature Physics 17, 74-78 (2021) version of record
+- reference 45, the germanium Debye-Waller factor
+- references 43 and 44, the mean-square-displacement relation
+- reference 50, Boswell et al. (2011), the MaGe simulation framework
+
+=== SHARED DEPENDENCIES ===
+- SD-AUDIT-MANIFESTATION-PIPELINE: Each root currently relies on one held PDF manifestation and local text/table extraction. A manifestation or extraction defect can correlate audit conclusions, but cannot correlate the underlying experiments.
+- SD-XROOT-SCIENTIFIC-BOUNDED-NULL: No calibration artifact, material table, constant, software, background model, or inference pipeline is shared across two roots within the frozen two-edge graphs.
+
+=== WHAT TO LOOK FOR ===
+A dependency the graph is missing, evidence counted twice, or a statement wider
+than its locator supports.
+
+=== SUBMIT ===
+Proposal body to fill in for a missing dependency. join.txt lists the other kinds.
+{
+  "kind": "new_node",
+  "target": {
+    "claim": "donadi-collapse"
+  },
+  "payload": {
+    "node": {
+      "type": "<node type>",
+      "proposition": "<one atomic proposition>",
+      "status": "<status>",
+      "evidenceClasses": [
+        "<class>"
+      ],
+      "sensitivity": "<sensitivity>",
+      "locators": [
+        {
+          "sourceId": "<source>",
+          "manifestation": "<exact edition or copy you opened>",
+          "locator": "<printed page, table or figure>",
+          "supportScope": "<what it supports, and no more>"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "source": "$new",
+        "target": "C3-ROOT",
+        "type": "<edge type>",
+        "statement": "<why>"
+      }
+    ]
+  },
+  "rationale": "<why this change is warranted>",
+  "resolvingEvidence": "<what evidence would settle a disagreement about it>"
+}
