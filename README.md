@@ -95,6 +95,11 @@ checkout, because the first one calls `git`. On success they print
 
 Any edit to `claims.json` changes its hash and fails the first validator.
 
+## MCP server
+
+[`mcp-server/`](mcp-server/README.md) is a local MCP server for reading the dataset
+and queuing proposed changes for human review. It never edits `data/`.
+
 ## Validation status
 
 - **AI-assisted.** This is a methods prototype built with AI assistance. It is

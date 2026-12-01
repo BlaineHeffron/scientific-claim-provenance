@@ -1,0 +1,26 @@
+[project]
+name = "claim-atlas-mcp"
+version = "0.1.0"
+description = "Local, stdio-only MCP server over the Claim Provenance Atlas dataset, with a file-based proposals queue."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["mcp>=1.30,<2", "jsonschema>=4.21,<5"]
+
+[project.scripts]
+claim-atlas-mcp = "claim_atlas_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claim_atlas_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
